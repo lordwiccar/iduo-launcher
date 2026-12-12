@@ -356,11 +356,20 @@ fun LauncherScreen(
             .coerceIn(0, maxOf(0, state.homeRows - 2))
         return DropTarget.Home(homeCellIndex(homeCellPage(raw.index), row * GRID_COLUMNS + column))
     }
-    val rawTarget = if (drag.active) drag.destination(drag.pointer, eligibleDragPages)?.target else null
+    // An app picked up in an open folder moves within it until it leaves the folder's panel; then
+    // the folder closes and the app goes on to Home, the dock or another folder.
+    val folderDrag = drag.active && drag.source?.folderId != null && drag.source?.folderId == openFolderId
+    LaunchedEffect(folderDrag) {
+        if (folderDrag) {
+            snapshotFlow { drag.moved && !drag.folderBounds.isEmpty && !drag.folderBounds.contains(drag.pointer) }.first { it }
+            openFolderId = null
+        }
+    }
+    val rawTarget = if (drag.active && !folderDrag) drag.destination(drag.pointer, eligibleDragPages)?.target else null
     val target = if (rawTarget is DropTarget.Home && drag.source?.target is DropTarget.Widget) {
         val slot = (drag.source!!.target as DropTarget.Widget).index
         model.placement(slot)?.let {
-            DropTarget.Home(adjustedWidgetDropIndex(rawTarget.index, it, drag.source!!.bounds, drag.origin, state.homeColumns))
+            DropTarget.Home(adjustedWidgetDropIndex(rawTarget.index, it, drag.source!!.bounds, drag.origin, state.homeColumns, state.homeRows))
         } ?: rawTarget
     } else if (rawTarget is DropTarget.Home && drag.source != null) largeFolderDrop(rawTarget, drag.source!!)
     else rawTarget
@@ -404,7 +413,7 @@ fun LauncherScreen(
     // How far a finger may wander while holding a widget before it counts as moving it.
     val widgetHoldWander = with(LocalDensity.current) { 24.dp.toPx() }
     val edgePointer = widgetSession?.takeIf { it.dragging }?.pointer ?: drag.pointer
-    val edgeActive = (drag.active && drag.moved) || widgetSession?.dragging == true
+    val edgeActive = (drag.active && drag.moved && !folderDrag) || widgetSession?.dragging == true
     val edge = if (!edgeActive) 0 else dragEdgeDirection(edgePointer, drag.rootBounds, edgeWidth)
     LaunchedEffect(edgeActive, edge) {
         if (edge != 0) while (drag.active || widgetSession?.dragging == true) {
@@ -422,10 +431,17 @@ fun LauncherScreen(
     fun finishDrag(cancelled: Boolean) {
         val source = drag.source ?: return
         val moved = drag.moved && (source.target !is DropTarget.Widget || (drag.pointer - drag.origin).getDistance() > widgetHoldWander)
+        // Let go within its open folder, an app takes the place it was shown in.
+        source.folderId?.takeIf { it == openFolderId }?.let { folderId ->
+            val index = drag.folderDropId?.let { state.layout.folder(folderId)?.appIds?.indexOf(it) }
+            if (moved && !cancelled && source.appId != null && index != null && index >= 0) model.moveFolderApp(folderId, source.appId, index)
+            drag.clear()
+            return
+        }
         val rawDestination = if (moved && !cancelled) drag.destination(drag.pointer, eligibleDragPages)?.target else null
         val destination = if (rawDestination is DropTarget.Home && source.target is DropTarget.Widget) {
             model.placement(source.target.index)?.let {
-                DropTarget.Home(adjustedWidgetDropIndex(rawDestination.index, it, source.bounds, drag.origin, state.homeColumns))
+                DropTarget.Home(adjustedWidgetDropIndex(rawDestination.index, it, source.bounds, drag.origin, state.homeColumns, state.homeRows))
             }
                 ?: rawDestination
         } else if (rawDestination is DropTarget.Home) largeFolderDrop(rawDestination, source)
@@ -541,7 +557,6 @@ fun LauncherScreen(
         enabled = sheet.isEmpty() && !showFirstRun && selectedId == null && resizeSlot == null && !spotlight && pager.currentPage >= 0,
         page = pager.currentPage, eligiblePages = eligibleDragPages, onStart = {
             focus.clearFocus(); keyboard?.hide(); haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-            if (drag.source?.folderId != null) openFolderId = null
             if (drag.source?.target is DropTarget.Library) scope.launch {
                 withFrameNanos { }
                 pager.scrollToPage(lastHomePage.coerceIn(0, homePages - 1))
@@ -821,6 +836,8 @@ fun LauncherScreen(
                 compact = contentHeight < 500.dp, iconSize = dockIconSize(geometry.iconSize).dp)
             val dockGlass = state.dockBackground
             val dockLiquid = dockGlass && state.glassStyle == GlassStyle.LIQUID
+            val glassAccent = LocalGlassAccent.current
+            val dockFrost = glassAccent?.copy(alpha = FROSTED_ACCENT_DOCK_TINT) ?: Glass.copy(alpha = .32f)
             if (dockMode != DockMode.HIDDEN) Surface(Modifier.align(Alignment.TopEnd).padding(end = 12.dp).offset(y = geometry.dockTop.dp)
                 .width(preset.dockWidth.dp).height(geometry.dockHeight.dp).graphicsLayer {
                     // Composite the stationary dock independently of the shared pager layer.
@@ -835,13 +852,13 @@ fun LauncherScreen(
                 } else Modifier).testTag("dock"),
                 // Frosted glass covers what lies behind, so icons under a sliding dock do not show through.
                 shape = RoundedCornerShape(30.dp), color = when {
-                    dockLiquid -> Color.White.copy(alpha = LIQUID_DOCK_TINT)
-                    dockGlass -> Glass.copy(alpha = .32f)
+                    dockLiquid -> glassAccent?.copy(alpha = LIQUID_ACCENT_DOCK_TINT) ?: Color.White.copy(alpha = LIQUID_DOCK_TINT)
+                    dockGlass -> dockFrost
                     else -> Color.Transparent
                 },
                 border = if (dockGlass && !dockLiquid) androidx.compose.foundation.BorderStroke(1.dp, Color.White.copy(alpha = .3f)) else null) {
                 if (dockGlass && !dockLiquid && !ownWallpaper && SamsungBlur.available)
-                    SamsungWallpaperBlur(DOCK_SAMSUNG_BLUR, 30.dp, Glass.copy(alpha = .32f), Modifier.fillMaxSize())
+                    SamsungWallpaperBlur(DOCK_SAMSUNG_BLUR, 30.dp, dockFrost, Modifier.fillMaxSize())
                 Column(Modifier.padding(vertical = 8.dp).verticalScroll(dockScroll)) {
                     DockAppColumn(state.dock, previewLayout.dock, appsById, geometry.dockRowHeight,
                         dockIconSize(geometry.iconSize), drag, insertionTarget,
@@ -1244,35 +1261,6 @@ fun LauncherScreen(
                 if (pager.currentPage < homePages) Box(Modifier.align(Alignment.CenterEnd).width(6.dp).height(112.dp)
                     .background(Color.White.copy(alpha = if (edge > 0) .9f else .3f), RoundedCornerShape(6.dp)).testTag("drag-edge-right"))
             }
-            appsById[drag.source?.appId]?.let { app ->
-                val size = 66.dp
-                val px = with(LocalDensity.current) { size.toPx() }
-                Image(app.icon.asImageBitmap(), stringResource(R.string.moving_app, app.label), Modifier
-                    .offset { IntOffset((drag.pointer.x - drag.rootOrigin.x - px / 2).roundToInt(), (drag.pointer.y - drag.rootOrigin.y - px * .65f).roundToInt()) }
-                    .size(size).shadow(16.dp, RoundedCornerShape(16.dp)).clip(RoundedCornerShape(16.dp)).testTag("drag-ghost"))
-            }
-            drag.source?.appId?.let { state.layout.folder(it) }?.let { folder ->
-                Surface(Modifier.offset { IntOffset((drag.pointer.x - drag.rootOrigin.x - 42.dp.toPx()).roundToInt(),
-                    (drag.pointer.y - drag.rootOrigin.y - 52.dp.toPx()).roundToInt()) }.size(84.dp)
-                    .shadow(16.dp, RoundedCornerShape(20.dp)).testTag("folder-drag-ghost"),
-                    color = Glass.copy(alpha = .96f), shape = RoundedCornerShape(20.dp)) {
-                    Box(contentAlignment = Alignment.Center) { Text(folder.title, color = Ink, textAlign = TextAlign.Center) }
-                }
-            }
-            drag.source?.widgetId?.let { id ->
-                val width = 144.dp; val height = 108.dp
-                val x = with(LocalDensity.current) { width.toPx() }
-                val y = with(LocalDensity.current) { height.toPx() }
-                Surface(Modifier.offset { IntOffset((drag.pointer.x - x / 2).roundToInt(), (drag.pointer.y - y * .65f).roundToInt()) }
-                    .size(width, height).shadow(16.dp, RoundedCornerShape(24.dp)).testTag("drag-ghost"),
-                    color = Glass.copy(alpha = .95f), shape = RoundedCornerShape(24.dp)) {
-                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
-                        Icon(Icons.Rounded.Widgets, null, tint = Ink)
-                        Spacer(Modifier.height(8.dp))
-                        Text(widgetLabel(id, widgets), color = Ink, maxLines = 2, textAlign = TextAlign.Center)
-                    }
-                }
-            }
             if (blockedDock) Surface(
                 Modifier.align(Alignment.TopCenter).statusBarsPadding()
                     .padding(top = 10.dp, start = 20.dp, end = 100.dp),
@@ -1443,7 +1431,9 @@ fun LauncherScreen(
         }
         if (spotlight) SpotlightPanel(state.apps, onDismiss = { spotlight = false; keyboard?.hide() },
             onLaunch = { app, bounds -> spotlight = false; onLaunchFrom(app, bounds) },
-            onWebSearch = { query -> spotlight = false; onWebSearch(query) })
+            onWebSearch = { query -> spotlight = false; onWebSearch(query) },
+            news = when (state.leftPage) { LeftPage.GOOGLE_NEWS -> NewsFeeds.googleNews; LeftPage.RSS -> NewsFeeds.custom; else -> null },
+            newsFromGoogle = state.leftPage == LeftPage.GOOGLE_NEWS)
         openFolderId?.let { id ->
             state.folders.firstOrNull { it.id == id }?.let { folder ->
                 val blocked = state.layout.unavailableCells()
@@ -1474,6 +1464,8 @@ fun LauncherScreen(
                     }))
             } ?: LaunchedEffect(id) { openFolderId = null }
         }
+        // Above an open folder, so an app dragged within it stays in sight.
+        if (drag.active) DragGhosts(drag, appsById, state.layout, widgets)
         launcherActivity.backups.preview?.let { preview ->
             LayoutRestorePreview(preview, onRestore = {
                 launcherActivity.backups.applyImport(); sheet = ""
@@ -1831,6 +1823,7 @@ private fun SharedHomeGrid(
         else -> null
     }
     val dimDragged = drag.active && !drag.moved && source != null
+    val draggedWidgetSlot = (drag.source?.target as? DropTarget.Widget)?.index
     val resources = LocalContext.current.resources
     val chooseDockApp = stringResource(R.string.dock_choose_app)
     val pending = widgets.pendingPlacement?.takeIf { it.page == page }
@@ -1862,7 +1855,7 @@ private fun SharedHomeGrid(
             val savedFolder = folders.firstOrNull { it.id == savedId }
             val previewId = previewAt(globalIndex)
             val merging = drag.active && drag.mergeArmed && drag.mergeIndex == globalIndex
-            val highlighted = drag.active && target == cell && !merging
+            val highlighted = drag.active && target == cell && !merging && draggedWidgetSlot == null
             val gap = hiddenIndex == globalIndex
             val row = localIndex / GRID_COLUMNS
             val cellHeight = rowTop(row + 1) - rowTop(row)
@@ -1953,6 +1946,25 @@ private fun SharedHomeGrid(
                 } else MovableWidget(placement.id, placement.slot, widgets, drag, target,
                     Modifier.offset(x = x, y = y.dp).width(width).height(height.dp), page = page) { onWidget(placement.slot) }
             }
+        }
+        // Where a dragged widget would land, at its full size: white where it fits, red where it does not.
+        val widgetTarget = homeTarget?.takeIf { drag.active && drag.moved && it in pageRange }
+        val movingWidget = draggedWidgetSlot?.let { slot -> widgetPlacements.firstOrNull { it.slot == slot } }
+        if (widgetTarget != null && movingWidget != null) {
+            val local = homeCellLocal(widgetTarget)
+            val column = local % GRID_COLUMNS
+            val row = local / GRID_COLUMNS
+            val spanX = movingWidget.spanX.coerceAtMost(columns - column).coerceAtLeast(1)
+            val spanY = movingWidget.spanY.coerceAtMost(rows - row).coerceAtLeast(1)
+            val fits = movingWidget.page == page && movingWidget.column == column && movingWidget.row == row
+            val y = rowTop(row)
+            val outline = if (fits) Color.White.copy(alpha = .85f) else Color(0xFFFF8A80)
+            Box(Modifier.offset(x = cellWidth * column + 5.dp, y = y.dp)
+                .width((cellWidth * spanX - 10.dp).coerceAtLeast(1.dp))
+                .height((rowTop(row + spanY) - y - 18f).coerceAtLeast(48f).dp)
+                .background((if (fits) Glass else Color(0xFFB33B3B)).copy(alpha = .22f), RoundedCornerShape(24.dp))
+                .border(2.dp, outline, RoundedCornerShape(24.dp))
+                .testTag(if (fits) "widget-drop-footprint" else "widget-drop-blocked"))
         }
     }
 }
@@ -2316,6 +2328,51 @@ private fun WidgetSlot(id: Int, slot: Int, controller: WidgetController, modifie
     }
 }
 
+/** What follows the finger during a drag: an app's icon, a folder, or the widget at its full size. */
+@Composable
+private fun BoxScope.DragGhosts(drag: HomeDragState, appsById: Map<String, AppEntry>, layout: HomeLayout, widgets: WidgetController) {
+    var origin by remember { mutableStateOf(Offset.Zero) }
+    Box(Modifier.matchParentSize().onGloballyPositioned { origin = it.boundsInRoot().topLeft }) {
+        appsById[drag.source?.appId]?.let { app ->
+            val size = 66.dp
+            val px = with(LocalDensity.current) { size.toPx() }
+            Image(app.icon.asImageBitmap(), stringResource(R.string.moving_app, app.label), Modifier
+                .offset { IntOffset((drag.pointer.x - origin.x - px / 2).roundToInt(), (drag.pointer.y - origin.y - px * .65f).roundToInt()) }
+                .size(size).shadow(16.dp, RoundedCornerShape(16.dp)).clip(RoundedCornerShape(16.dp)).testTag("drag-ghost"))
+        }
+        drag.source?.appId?.let { layout.folder(it) }?.let { folder ->
+            Surface(Modifier.offset { IntOffset((drag.pointer.x - origin.x - 42.dp.toPx()).roundToInt(),
+                (drag.pointer.y - origin.y - 52.dp.toPx()).roundToInt()) }.size(84.dp)
+                .shadow(16.dp, RoundedCornerShape(20.dp)).testTag("folder-drag-ghost"),
+                color = Glass.copy(alpha = .96f), shape = RoundedCornerShape(20.dp)) {
+                Box(contentAlignment = Alignment.Center) { Text(folder.title, color = Ink, textAlign = TextAlign.Center) }
+            }
+        }
+        val source = drag.source
+        source?.widgetId?.let { id ->
+            // The widget keeps its size and the point it was picked up by stays under the finger.
+            val bounds = source.bounds
+            val density = LocalDensity.current
+            val width = with(density) { bounds.width.coerceAtLeast(1f).toDp() }
+            val height = with(density) { bounds.height.coerceAtLeast(1f).toDp() }
+            val snapshot = drag.widgetSnapshot
+            Box(Modifier.offset { IntOffset((drag.pointer.x - drag.origin.x + bounds.left - origin.x).roundToInt(),
+                    (drag.pointer.y - drag.origin.y + bounds.top - origin.y).roundToInt()) }
+                .size(width, height).graphicsLayer { alpha = .88f }
+                .shadow(16.dp, RoundedCornerShape(24.dp)).clip(RoundedCornerShape(24.dp)).testTag("drag-ghost")) {
+                if (snapshot != null) Image(snapshot, widgetLabel(id, widgets), Modifier.fillMaxSize())
+                else Surface(Modifier.fillMaxSize(), color = Glass.copy(alpha = .95f), shape = RoundedCornerShape(24.dp)) {
+                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
+                        Icon(Icons.Rounded.Widgets, null, tint = Ink)
+                        Spacer(Modifier.height(8.dp))
+                        Text(widgetLabel(id, widgets), color = Ink, maxLines = 2, textAlign = TextAlign.Center)
+                    }
+                }
+            }
+        }
+    }
+}
+
 @Composable
 private fun widgetLabel(id: Int, controller: WidgetController) = when (id) {
     CLOCK_WIDGET -> stringResource(R.string.widget_clock)
@@ -2330,10 +2387,17 @@ private fun MovableWidget(id: Int, slot: Int, controller: WidgetController, drag
     target: DropTarget?, modifier: Modifier, page: Int, onAdd: () -> Unit) {
     val cell = DropTarget.Widget(slot)
     val moveOrReplace = stringResource(R.string.move_or_replace_widget)
+    // The widget draws through this layer, so a picture of it can follow the finger as it moves.
+    val picture = rememberGraphicsLayer()
+    val pickedUp = drag.source?.target == cell
+    LaunchedEffect(pickedUp) {
+        if (pickedUp) drag.widgetSnapshot = runCatching { picture.toImageBitmap() }.getOrNull()
+    }
     WidgetSlot(id, slot, controller, modifier.dropRegion(drag, cell, page = page, widgetId = id)
-        .alpha(if (drag.source?.target == cell) .3f else 1f)
+        .alpha(if (pickedUp) .3f else 1f)
         .border(if (drag.active && target == cell) 2.dp else 0.dp,
             if (drag.active && target == cell) Color.White else Color.Transparent, RoundedCornerShape(24.dp))
+        .drawWithContent { picture.record { this@drawWithContent.drawContent() }; drawLayer(picture) }
         .semantics { onLongClick(moveOrReplace) { onAdd(); true } }, onAdd) {
         when (id) {
             CLOCK_WIDGET -> ClockCard(onAdd)

@@ -34,6 +34,7 @@ docs/releases/*
 !docs/releases/1.1.7.md
 !docs/releases/1.1.8.md
 !docs/releases/1.1.9.md
+!docs/releases/1.2.0.md
 !docs/images/
 docs/images/*
 !docs/images/*.png

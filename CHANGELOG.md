@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.2.0
+
+Google Play release (version code 13).
+
+### New features
+- Apps in a Home folder can be put in any order: hold one and drag it onto another app's place. Dragging it out of the folder still puts it on Home.
+- Home search suggests as you type, worked out on the phone: earlier searches by how often and how recently they were made, the word usually searched next, and names from the news headlines already downloaded. The best suggestion appears in grey in the field; the arrow beside the field, Tab or the right arrow key accepts it. Settings → Gestures & search → Search history turns the news names off and clears the history.
+- Tinted icons take their colors from the wallpaper's palette (Material You, or Samsung's color palette): light on dark in dark mode, dark on light otherwise. Apps without a single-color icon get one made from their picture.
+- Accent from the wallpaper, under Glass style, gives the dock and folders darker glass with a hint of the wallpaper's colors in dark mode.
+
+### Look and feel
+- A widget being moved shows at its full size, with its whole footprint on the grid: white where it fits, red where it cannot go.
+
+### Fixes
+- A widget dragged low on a Home with fewer rows now stays within the visible rows.
+
 ## 1.1.9
 
 Google Play release (version code 12).

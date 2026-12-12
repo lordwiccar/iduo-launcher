@@ -102,4 +102,13 @@ class FolderEditingTest {
         val before = HomeLayout(listOf(folderId), emptyList(), folders = listOf(folder))
         assertSame(before, setFolderApps(before, folderId, listOf("b", "a")))
     }
+
+    @Test fun movingFolderAppTakesTheTargetPlaceInEitherDirection() {
+        val before = HomeLayout(listOf(folderId), emptyList(), folders = listOf(FolderEntry(folderId, "Group", listOf("a", "b", "c", "d"))))
+        assertEquals(listOf("b", "c", "a", "d"), moveFolderApp(before, folderId, "a", 2).folder(folderId)?.appIds)
+        assertEquals(listOf("d", "a", "b", "c"), moveFolderApp(before, folderId, "d", 0).folder(folderId)?.appIds)
+        assertEquals(before.slots, moveFolderApp(before, folderId, "a", 2).slots)
+        assertSame(before, moveFolderApp(before, folderId, "b", 1))
+        assertSame(before, moveFolderApp(before, folderId, "x", 0))
+    }
 }

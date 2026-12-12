@@ -98,7 +98,7 @@
     <string name="help_shade">在主屏幕上向下滑动可打开系统面板；双击空白处可锁定屏幕。首次使用时，iDuo 会说明 Android 的可选无障碍设置。该服务仅用于打开系统面板和锁定屏幕。</string>
     <string name="help_shade_setup">设置主屏幕手势</string>
     <string name="help_search_title">搜索</string>
-    <string name="help_search">在主屏幕上向上滑动即可搜索。输入时会显示匹配的应用；按搜索键或放大镜可搜索 Google。</string>
+    <string name="help_search">在主屏幕上向上滑动即可进行搜索。输入时会显示匹配的应用，第一行会显示基于您之前搜索记录和新闻内容的建议；输入框中的箭头可补全灰色建议词，点击搜索键或放大镜图标则可进行 Google 搜索。</string>
     <string name="spotlight_hint">搜索应用和 Google</string>
     <string name="help_news_title">新闻页面</string>
     <string name="help_news">从主屏幕第一页向右滑动即可查看新闻。在“设置”→“新闻页面”中，选择 Google 新闻或您自己的 RSS 订阅源，并选择版本、栏目或来源；页面上的设置图标也可实现相同操作。</string>
@@ -177,7 +177,7 @@
     <string name="icon_style_original">原始</string>
     <string name="icon_style_dark">深色</string>
     <string name="icon_style_tinted">着色</string>
-    <string name="icon_style_detail">“深色”将每个应用的图案放在深色背景上；“着色”以一种浅色绘制图案，没有单色图标的应用则使用“深色”。图标包中的图标以及非自适应的旧图标保持不变。</string>
+    <string name="icon_style_detail">“深色”将每个应用的图案放在深色背景上。“着色”使用壁纸配色（Material You）中的一种颜色绘制所有图标：深色模式下为深色背景上的浅色，其他情况下为浅色背景上的深色。没有单色图标的应用将根据其图案生成图标。图标包中的图标保持不变；在“深色”下，非自适应的旧图标也保持不变。</string>
     <string name="icon_style_when_dark">仅在深色模式下</string>
     <string name="icon_style_when_dark_detail">跟随颜色模式，包括日出 / 日落。</string>
     <string name="all_apps_view">“所有应用”视图</string>
@@ -415,6 +415,15 @@
     <string name="settings_search_button_detail">右下角放大镜打开的内容</string>
     <string name="settings_search_google">Google</string>
     <string name="settings_search_apps">应用搜索</string>
+    <string name="search_history_title">搜索记录</string>
+    <string name="search_history_detail">当您通过主屏幕搜索使用 Google 搜索时，只需输入短语的首字母，系统就会立即再次提供该短语的建议。您经常搜索的短语会优先显示。您经常一起搜索的词汇会被作为下一个词进行推荐。建议仅保存在本设备上。长按之前的搜索项即可将其删除。</string>
+    <string name="search_history_clear">清除搜索记录</string>
+    <string name="search_history_empty">未保存任何搜索记录</string>
+    <string name="search_history_remove">从搜索历史记录中删除</string>
+    <string name="search_history_recent">搜索建议</string>
+    <string name="search_complete">补全建议</string>
+    <string name="search_suggest_news">从新闻中推荐名称</string>
+    <string name="search_suggest_news_detail">在您输入时，系统会自动提供新闻页面已下载的头条新闻中出现的名称。不会向任何地方发送其他信息。</string>
     <string name="settings_service_title">主屏幕手势服务</string>
     <string name="settings_service_on">已开启</string>
     <string name="settings_service_off">已关闭 · 下方标记的手势需要此服务</string>
@@ -553,6 +562,8 @@
     <string name="glass_liquid">液态</string>
     <string name="glass_liquid_detail">程序坞、文件夹、新闻和“所有应用”使用边缘明亮的透明玻璃。如果壁纸是在 iDuo 中设置的，边缘会折射壁纸。</string>
     <string name="glass_liquid_android_wallpaper">这张壁纸是在 Android 中设置的，而 Android 不允许应用读取它，因此玻璃保持透明。在此处选择同一张图片后，边缘就会折射它。</string>
+    <string name="glass_accent">壁纸强调色</string>
+    <string name="glass_accent_detail">在深色模式下，程序坞和文件夹的玻璃会更深，并略带壁纸的色彩。</string>
     <string name="status_menu_battery">电池</string>
     <string name="status_menu_wifi">Wi-Fi</string>
     <string name="status_menu_mobile">移动网络</string>

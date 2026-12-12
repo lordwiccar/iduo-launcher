@@ -109,7 +109,7 @@
     <string name="help_shade">Wische auf dem Startbildschirm nach unten für die Systemleisten; tippe doppelt auf eine freie Stelle, um den Bildschirm zu sperren. Beim ersten Mal erklärt iDuo die optionale Bedienungshilfen-Einstellung von Android. Der Dienst öffnet nur die Systemleisten und sperrt den Bildschirm.</string>
     <string name="help_shade_setup">Startbildschirmgesten einrichten</string>
     <string name="help_search_title">Suche</string>
-    <string name="help_search">Wische auf dem Startbildschirm nach oben, um zu suchen. Beim Tippen erscheinen passende Apps; die Suchtaste oder die Lupe sucht den Begriff bei Google.</string>
+    <string name="help_search">Wische auf dem Startbildschirm nach oben, um zu suchen. Beim Tippen erscheinen passende Apps und in der ersten Zeile Vorschläge aus deinen früheren Suchanfragen und den Nachrichten; der Pfeil im Feld übernimmt den grauen Vorschlag, und die Suchtaste oder die Lupe sucht den Begriff bei Google.</string>
     <string name="spotlight_hint">Apps und Google durchsuchen</string>
     <string name="help_news_title">Nachrichtenseite</string>
     <string name="help_news">Wische auf der ersten Startbildschirmseite nach rechts, um Nachrichten zu sehen. Unter Einstellungen → Nachrichtenseite wählst du Google News oder eigene RSS-Feeds sowie Ausgabe, Rubriken oder Quellen; das Einstellungssymbol auf der Seite kann dasselbe.</string>
@@ -196,7 +196,7 @@
     <string name="icon_style_original">Original</string>
     <string name="icon_style_dark">Dunkel</string>
     <string name="icon_style_tinted">Getönt</string>
-    <string name="icon_style_detail">Dunkel zeigt das Bild jeder App auf dunklem Grund, Getönt zeichnet es in einer hellen Farbe; Apps ohne einfarbiges Symbol nutzen Dunkel. Symbole aus Icon-Paketen und ältere, nicht adaptive Symbole bleiben unverändert.</string>
+    <string name="icon_style_detail">Dunkel zeigt das Bild jeder App auf dunklem Grund. Getönt zeichnet jedes Symbol in einer Farbe aus der Palette des Hintergrundbilds (Material You): hell auf dunkel im dunklen Modus, sonst dunkel auf hell. Apps ohne einfarbiges Symbol erhalten eines, das aus ihrem Bild erstellt wird. Symbole aus Icon-Paketen bleiben unverändert, bei Dunkel auch ältere, nicht adaptive Symbole.</string>
     <string name="icon_style_when_dark">Nur im dunklen Modus</string>
     <string name="icon_style_when_dark_detail">Folgt dem Farbmodus, auch Sonnenaufgang / -untergang.</string>
     <string name="all_apps_view">Ansicht aller Apps</string>
@@ -456,6 +456,15 @@
     <string name="settings_search_button_detail">Was die Lupe unten rechts öffnet</string>
     <string name="settings_search_google">Google</string>
     <string name="settings_search_apps">App-Suche</string>
+    <string name="search_history_title">Suchverlauf</string>
+    <string name="search_history_detail">Wenn du über die Suche auf dem Startbildschirm bei Google suchst, wird der Suchbegriff erneut vorgeschlagen, sobald du die ersten Buchstaben eingibst. Suchbegriffe, nach denen du häufig suchst, werden zuerst angezeigt. Wörter, die du häufig zusammen suchst, werden als nächstes Wort vorgeschlagen. Die Vorschläge werden nur auf diesem Gerät gespeichert. Tippe lange auf eine frühere Suche, um sie zu entfernen.</string>
+    <string name="search_history_clear">Suchverlauf löschen</string>
+    <string name="search_history_empty">Keine Suchanfragen gespeichert</string>
+    <string name="search_history_remove">Aus dem Suchverlauf entfernen</string>
+    <string name="search_history_recent">Suchvorschläge</string>
+    <string name="search_complete">Vorschlag übernehmen</string>
+    <string name="search_suggest_news">Namen aus den Nachrichten vorschlagen</string>
+    <string name="search_suggest_news_detail">Namen aus den Schlagzeilen, die die Nachrichtenseite bereits heruntergeladen hat, werden beim Tippen vorgeschlagen. Es wird nichts zusätzlich gesendet.</string>
     <string name="settings_service_title">Dienst für Startbildschirmgesten</string>
     <string name="settings_service_on">An</string>
     <string name="settings_service_off">Aus · nötig für die unten markierten Gesten</string>
@@ -595,6 +604,8 @@
     <string name="glass_liquid">Flüssig</string>
     <string name="glass_liquid_detail">Klares Glas mit hellen Rändern auf Dock, Ordnern, Nachrichten und Alle Apps. Die Ränder brechen das Hintergrundbild, wenn es in iDuo festgelegt wurde.</string>
     <string name="glass_liquid_android_wallpaper">Dieses Hintergrundbild wurde in Android festgelegt, und Android lässt Apps es nicht lesen, daher bleibt das Glas klar. Wähle hier dasselbe Bild aus, dann brechen es die Ränder.</string>
+    <string name="glass_accent">Akzent aus dem Hintergrundbild</string>
+    <string name="glass_accent_detail">Im dunklen Modus bekommen Dock und Ordner dunkleres Glas mit einem Hauch der Farben des Hintergrundbilds.</string>
     <string name="status_menu_battery">Akku</string>
     <string name="status_menu_wifi">WLAN</string>
     <string name="status_menu_mobile">Mobilfunknetz</string>

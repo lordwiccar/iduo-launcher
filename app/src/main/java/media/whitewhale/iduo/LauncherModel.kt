@@ -123,6 +123,8 @@ data class LauncherState(
     val dockBackground: Boolean = true,
     /** What the dock, folders, news and All apps are made of. */
     val glassStyle: GlassStyle = GlassStyle.FROSTED,
+    /** In dark mode, the dock's and folders' glass is darker, with a hint of the wallpaper's palette. */
+    val glassAccent: Boolean = false,
     /** How the dock appears on the cover screen; the inner screen always shows it. */
     val dockMode: DockMode = DockMode.SHOWN,
     /** The cover screen has its own Home layout instead of mirroring the inner screen's. */
@@ -223,7 +225,9 @@ class LauncherModel(application: Application) : AndroidViewModel(application) {
         val iconPackName = mutable.value.iconPack
         val iconOverrides = mutable.value.iconOverrides
         val iconLook = mutable.value.let { state ->
-            IconLook(state.iconShape, if (state.iconStyleWhenDark && !darkAppearance) IconStyle.ORIGINAL else state.iconStyle)
+            val style = if (state.iconStyleWhenDark && !darkAppearance) IconStyle.ORIGINAL else state.iconStyle
+            // The tint is part of the configuration below, so a new wallpaper palette redraws the icons.
+            IconLook(state.iconShape, style, if (style == IconStyle.TINTED) IconTint.system(resources, darkAppearance) else IconTint.FIXED)
         }
         val configuration = resources.configuration.let { "${it.densityDpi}|${it.locales.toLanguageTags()}|${it.uiMode}" } + "|" + iconLook
         viewModelScope.launch {
@@ -618,12 +622,12 @@ class LauncherModel(application: Application) : AndroidViewModel(application) {
         if (statePayloadInvalid || (old.iconShape == shape && old.iconStyle == style && old.iconStyleWhenDark == whenDark)) return
         mutable.update { it.copy(iconShape = shape, iconStyle = style, iconStyleWhenDark = whenDark) }; persist(); refresh()
     }
-    /** Whether iDuo is dark now, which a dark-only icon style follows. */
+    /** Whether iDuo is dark now, which a dark-only icon style and the tinted style's colours follow. */
     fun setDarkAppearance(dark: Boolean) {
         if (darkAppearance == dark) return
         darkAppearance = dark
         val state = mutable.value
-        if (state.iconStyle != IconStyle.ORIGINAL && state.iconStyleWhenDark) refresh()
+        if (state.iconStyle != IconStyle.ORIGINAL && (state.iconStyleWhenDark || state.iconStyle == IconStyle.TINTED)) refresh()
     }
     /** A device-local view setting, like folder transparency. */
     fun setLibraryFolders(value: Boolean) {
@@ -657,6 +661,10 @@ class LauncherModel(application: Application) : AndroidViewModel(application) {
     fun setGlassStyle(value: GlassStyle) {
         if (statePayloadInvalid) return
         mutable.update { it.copy(glassStyle = value) }; persist()
+    }
+    fun setGlassAccent(value: Boolean) {
+        if (statePayloadInvalid) return
+        mutable.update { it.copy(glassAccent = value) }; persist()
     }
     fun setDockBackground(value: Boolean) {
         if (statePayloadInvalid) return
@@ -896,6 +904,7 @@ class LauncherModel(application: Application) : AndroidViewModel(application) {
             .put("leftPage", s.leftPage.name)
             .put("dockBackground", s.dockBackground)
             .put("glassStyle", s.glassStyle.name)
+            .put("glassAccent", s.glassAccent)
             .put("doubleTapLock", s.doubleTapLock)
             .put("swipeDownShade", s.swipeDownShade)
             .put("swipeUpSearch", s.swipeUpSearch)
@@ -1088,6 +1097,7 @@ class LauncherModel(application: Application) : AndroidViewModel(application) {
             leftPage = LeftPage.entries.firstOrNull { it.name == j.optString("leftPage") } ?: LeftPage.GOOGLE_NEWS,
             dockBackground = j.optBoolean("dockBackground", true),
             glassStyle = GlassStyle.entries.firstOrNull { it.name == j.optString("glassStyle") } ?: GlassStyle.FROSTED,
+            glassAccent = j.optBoolean("glassAccent", false),
             doubleTapLock = j.optBoolean("doubleTapLock", true),
             swipeDownShade = j.optBoolean("swipeDownShade", true),
             swipeUpSearch = j.optBoolean("swipeUpSearch", true),
@@ -1141,8 +1151,28 @@ private fun chosenIcon(context: Context, choice: IconChoice, user: UserHandle): 
     return badged.toBitmap(ICON_SIZE, ICON_SIZE)
 }
 
-/** How app icons are drawn: the outline they are cut to and their colouring. */
-internal data class IconLook(val shape: HomeShape = HomeShape.SQUARE, val style: IconStyle = IconStyle.ORIGINAL)
+/** How app icons are drawn: the outline they are cut to, their colouring and the tinted style's colours. */
+internal data class IconLook(val shape: HomeShape = HomeShape.SQUARE, val style: IconStyle = IconStyle.ORIGINAL,
+    val tint: IconTint = IconTint.FIXED)
+
+/** A tinted icon's backdrop and the colour its picture is drawn in. */
+internal data class IconTint(val backdrop: Int, val ink: Int) {
+    companion object {
+        /** Used where Android's palette does not apply, such as for the dark style. */
+        val FIXED = IconTint(0xFF1F2A30.toInt(), 0xFFB4D0DD.toInt())
+
+        /**
+         * Android's palette from the wallpaper (Material You, or a Samsung colour palette), paired
+         * the way Android's own Home pairs it for themed icons: a light ink on a dark backdrop when
+         * iDuo is dark, a dark ink on a light backdrop otherwise.
+         */
+        fun system(resources: android.content.res.Resources, dark: Boolean): IconTint {
+            fun color(id: Int) = resources.getColor(id, null)
+            return if (dark) IconTint(color(android.R.color.system_neutral1_800), color(android.R.color.system_accent1_100))
+            else IconTint(color(android.R.color.system_accent1_100), color(android.R.color.system_neutral2_700))
+        }
+    }
+}
 
 /** An app's own icon in [look]; work apps keep Android's badge. */
 private fun appIcon(context: Context, info: android.content.pm.LauncherActivityInfo, user: UserHandle, look: IconLook): Bitmap {
@@ -1154,21 +1184,28 @@ private fun appIcon(context: Context, info: android.content.pm.LauncherActivityI
 
 /**
  * Renders adaptive layers through [look]'s outline. A dark style keeps the app's foreground on a dark
- * backdrop; a tinted one draws the app's single-colour layer (Android 13 and later) in one light tint,
- * falling back to the dark style for apps without that layer. Icons that are not adaptive stay as drawn.
+ * backdrop. A tinted one draws the app's single-colour layer (Android 13 and later) in the tint's
+ * ink on its backdrop; for an app without that layer, and for an older icon that is not adaptive,
+ * one is made from its picture. With other styles, icons that are not adaptive stay as drawn.
  */
 internal fun launcherIcon(drawable: Drawable, look: IconLook = IconLook()): Bitmap {
-    if (drawable !is AdaptiveIconDrawable) return drawable.toBitmap(ICON_SIZE, ICON_SIZE)
+    val tinted = look.style == IconStyle.TINTED
+    if (drawable !is AdaptiveIconDrawable) return if (tinted) tintedLegacyIcon(drawable, look) else drawable.toBitmap(ICON_SIZE, ICON_SIZE)
     val bitmap = Bitmap.createBitmap(ICON_SIZE, ICON_SIZE, Bitmap.Config.ARGB_8888)
     val canvas = Canvas(bitmap)
     canvas.clipPath(look.shape.path(ICON_SIZE.toFloat()))
     drawable.setBounds(0, 0, ICON_SIZE, ICON_SIZE)
-    val monochrome = if (look.style == IconStyle.TINTED && android.os.Build.VERSION.SDK_INT >= 33) drawable.monochrome?.mutate() else null
+    val monochrome = if (tinted && android.os.Build.VERSION.SDK_INT >= 33) drawable.monochrome?.mutate() else null
+    val foreground = drawable.foreground
     when {
         monochrome != null -> {
-            canvas.drawColor(TINTED_ICON_BACKDROP)
-            monochrome.colorFilter = android.graphics.PorterDuffColorFilter(TINTED_ICON_INK, android.graphics.PorterDuff.Mode.SRC_IN)
+            canvas.drawColor(look.tint.backdrop)
+            monochrome.colorFilter = android.graphics.PorterDuffColorFilter(look.tint.ink, android.graphics.PorterDuff.Mode.SRC_IN)
             monochrome.draw(canvas)
+        }
+        tinted && foreground != null -> {
+            canvas.drawColor(look.tint.backdrop)
+            canvas.drawBitmap(madeMonochrome(foreground, look.tint.ink), 0f, 0f, null)
         }
         look.style != IconStyle.ORIGINAL -> {
             canvas.drawColor(DARK_ICON_BACKDROP)
@@ -1183,5 +1220,78 @@ internal fun launcherIcon(drawable: Drawable, look: IconLook = IconLook()): Bitm
 }
 
 private const val DARK_ICON_BACKDROP = 0xFF1E2326.toInt()
-private const val TINTED_ICON_BACKDROP = 0xFF1F2A30.toInt()
-private const val TINTED_ICON_INK = 0xFFB4D0DD.toInt()
+
+/** An older icon that is not adaptive, tinted: its picture made single-colour, smaller, on the backdrop. */
+private fun tintedLegacyIcon(drawable: Drawable, look: IconLook): Bitmap {
+    val bitmap = Bitmap.createBitmap(ICON_SIZE, ICON_SIZE, Bitmap.Config.ARGB_8888)
+    val canvas = Canvas(bitmap)
+    canvas.clipPath(look.shape.path(ICON_SIZE.toFloat()))
+    canvas.drawColor(look.tint.backdrop)
+    val inset = (ICON_SIZE * LEGACY_TINTED_INSET).toInt()
+    drawable.setBounds(inset, inset, ICON_SIZE - inset, ICON_SIZE - inset)
+    canvas.drawBitmap(madeMonochrome(drawable, look.tint.ink), 0f, 0f, null)
+    return bitmap
+}
+
+/** How far in from each edge an older icon sits when tinted, as part of the side. */
+private const val LEGACY_TINTED_INSET = .17f
+
+/** A single-colour layer in [ink] made from a [picture] already given its bounds, for apps that do not ship one. */
+private fun madeMonochrome(picture: Drawable, ink: Int): Bitmap {
+    val source = Bitmap.createBitmap(ICON_SIZE, ICON_SIZE, Bitmap.Config.ARGB_8888)
+    picture.draw(Canvas(source))
+    val pixels = IntArray(ICON_SIZE * ICON_SIZE)
+    source.getPixels(pixels, 0, ICON_SIZE, 0, 0, ICON_SIZE, ICON_SIZE)
+    source.recycle()
+    val alphas = monochromeAlphas(pixels)
+    val rgb = ink and 0xFFFFFF
+    for (index in pixels.indices) pixels[index] = (alphas[index] * (ink ushr 24) / 255 shl 24) or rgb
+    return Bitmap.createBitmap(pixels, ICON_SIZE, ICON_SIZE, Bitmap.Config.ARGB_8888)
+}
+
+/**
+ * How much ink each of a square picture's ARGB [pixels] gets in a single-colour icon, from 0 to 255.
+ * A picture that fills its edge has its own background: parts get ink by how far their lightness is
+ * from the edge's, so the background drops out and the logo stays. A picture on a transparent
+ * background keeps its outline in light ink and its lighter parts in more, so the shapes inside a
+ * coloured logo stay apart; a picture in one colour, such as a white glyph, keeps it all in full ink.
+ */
+internal fun monochromeAlphas(pixels: IntArray): IntArray {
+    val side = kotlin.math.sqrt(pixels.size.toDouble()).toInt()
+    require(side * side == pixels.size) { "Not a square picture" }
+    val light = IntArray(pixels.size) { index ->
+        val pixel = pixels[index]
+        ((pixel shr 16 and 0xFF) * 2126 + (pixel shr 8 and 0xFF) * 7152 + (pixel and 0xFF) * 722) / 10000
+    }
+    fun opaque(index: Int) = pixels[index] ushr 24 >= 128
+    val ring = maxOf(1, side / 24)
+    val edge = pixels.indices.filter { index ->
+        val x = index % side
+        val y = index / side
+        x < ring || y < ring || x >= side - ring || y >= side - ring
+    }
+    val filled = edge.count(::opaque) * 10 >= edge.size * 6
+    if (filled) {
+        val background = edge.filter(::opaque).map { light[it] }.sorted().let { it[it.size / 2] }
+        val farthest = pixels.indices.filter(::opaque).maxOfOrNull { kotlin.math.abs(light[it] - background) } ?: 0
+        val span = maxOf(farthest, MONOCHROME_MIN_SPAN)
+        return IntArray(pixels.size) { index ->
+            (pixels[index] ushr 24) * minOf(kotlin.math.abs(light[index] - background), span) / span
+        }
+    }
+    var darkest = 255
+    var lightest = 0
+    // Faint edge pixels of a shape do not decide the range.
+    pixels.indices.filter(::opaque).forEach { darkest = minOf(darkest, light[it]); lightest = maxOf(lightest, light[it]) }
+    val span = lightest - darkest
+    return IntArray(pixels.size) { index ->
+        val alpha = pixels[index] ushr 24
+        if (span < MONOCHROME_MIN_SPAN) alpha
+        else alpha * (MONOCHROME_OUTLINE + (255 - MONOCHROME_OUTLINE) * (light[index] - darkest).coerceIn(0, span) / span) / 255
+    }
+}
+
+/** Below this difference in lightness a picture counts as one colour. */
+private const val MONOCHROME_MIN_SPAN = 48
+/** The ink, out of 255, that the darkest part of a picture on a transparent background keeps. */
+private const val MONOCHROME_OUTLINE = 90

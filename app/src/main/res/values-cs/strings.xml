@@ -109,7 +109,7 @@
     <string name="help_shade">Přejetím na ploše dolů otevřete systémové panely, dvojím klepnutím na volné místo zamknete obrazovku. Poprvé iDuo vysvětlí volitelné nastavení Usnadnění přístupu v Androidu. Služba pouze otevírá systémové panely a zamyká obrazovku.</string>
     <string name="help_shade_setup">Nastavit gesta plochy</string>
     <string name="help_search_title">Vyhledávání</string>
-    <string name="help_search">Přejeďte na ploše nahoru a můžete hledat. Při psaní se zobrazí odpovídající aplikace; klávesa hledání nebo lupa vyhledá výraz na Googlu.</string>
+    <string name="help_search">Přejeďte na ploše nahoru a můžete hledat. Při psaní se zobrazí odpovídající aplikace a v prvním řádku návrhy z vašich předchozích vyhledávání a ze zpráv; šipka v poli doplní šedý návrh a klávesa hledání nebo lupa vyhledá výraz na Googlu.</string>
     <string name="spotlight_hint">Hledat aplikace a na Googlu</string>
     <string name="help_news_title">Stránka se zprávami</string>
     <string name="help_news">Přejeďte doprava z první stránky plochy a zobrazí se zprávy. V Nastavení → Stránka se zprávami zvolíte Google News nebo vlastní RSS a vyberete edici, rubriky nebo zdroje; totéž umí ikona nastavení na stránce.</string>
@@ -200,7 +200,7 @@
     <string name="icon_style_original">Původní</string>
     <string name="icon_style_dark">Tmavý</string>
     <string name="icon_style_tinted">Tónovaný</string>
-    <string name="icon_style_detail">Tmavý ponechá obrázek aplikace na tmavém pozadí, Tónovaný ho vykreslí jednou světlou barvou; aplikace bez jednobarevné ikony použijí Tmavý. Ikony z balíčku ikon a starší neadaptivní ikony zůstanou beze změny.</string>
+    <string name="icon_style_detail">Tmavý ponechá obrázek aplikace na tmavém pozadí. Tónovaný vykreslí každou ikonu jednou barvou z palety tapety (Material You): v tmavém režimu světlou na tmavém, jinak tmavou na světlém. Aplikace bez jednobarevné ikony dostanou ikonu vytvořenou z jejich obrázku. Ikony z balíčku ikon zůstanou beze změny a u stylu Tmavý také starší neadaptivní ikony.</string>
     <string name="icon_style_when_dark">Jen v tmavém režimu</string>
     <string name="icon_style_when_dark_detail">Řídí se barevným režimem, i podle východu a západu slunce.</string>
     <string name="all_apps_view">Zobrazení všech aplikací</string>
@@ -474,6 +474,15 @@
     <string name="settings_search_button_detail">Co otevře lupa vpravo dole</string>
     <string name="settings_search_google">Google</string>
     <string name="settings_search_apps">Hledání aplikací</string>
+    <string name="search_history_title">Historie vyhledávání</string>
+    <string name="search_history_detail">Když vyhledáváte na Googlu z hledání na ploše, výraz se vám znovu navrhne, jakmile zadáte jeho první písmena. Nejprve se zobrazují výrazy, které vyhledáváte nejčastěji. Jako další slovo se navrhují slova, která často vyhledáváte společně. Návrhy se ukládají pouze v tomto zařízení. Předchozí vyhledávání odstraníte podržením prstu.</string>
+    <string name="search_history_clear">Vymazat historii vyhledávání</string>
+    <string name="search_history_empty">Žádná uložená vyhledávání</string>
+    <string name="search_history_remove">Odstranit z historie vyhledávání</string>
+    <string name="search_history_recent">Návrhy hledání</string>
+    <string name="search_complete">Doplnit návrh</string>
+    <string name="search_suggest_news">Navrhovat jména ze zpráv</string>
+    <string name="search_suggest_news_detail">Během psaní se nabízejí jména z titulků, které už stáhla stránka se zprávami. Nikam se neodesílá nic dalšího.</string>
     <string name="settings_service_title">Služba Gesta plochy</string>
     <string name="settings_service_on">Zapnuto</string>
     <string name="settings_service_off">Vypnuto · potřebná pro gesta označená níže</string>
@@ -615,6 +624,8 @@
     <string name="glass_liquid">Tekuté</string>
     <string name="glass_liquid_detail">Čiré sklo s jasnými okraji na docku, složkách, novinkách a v seznamu aplikací. Okraje ohýbají tapetu, pokud byla nastavená v iDuo.</string>
     <string name="glass_liquid_android_wallpaper">Tato tapeta je nastavená v Androidu a ten aplikacím nedovoluje ji číst, takže sklo zůstává čiré. Vyberte tady stejný obrázek a okraje ho začnou ohýbat.</string>
+    <string name="glass_accent">Akcent z tapety</string>
+    <string name="glass_accent_detail">V tmavém režimu dostanou dock a složky tmavší sklo s nádechem barev tapety.</string>
     <string name="status_menu_battery">Baterie</string>
     <string name="status_menu_wifi">Wi-Fi</string>
     <string name="status_menu_mobile">Mobilní síť</string>

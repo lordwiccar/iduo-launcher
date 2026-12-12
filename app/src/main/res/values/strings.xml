@@ -109,7 +109,7 @@
     <string name="help_shade">Swipe down on Home for the system panels; double-tap empty space to lock the screen. The first time, iDuo explains Android’s optional Accessibility setting. The service only opens the system panels and locks the screen.</string>
     <string name="help_shade_setup">Set up Home gestures</string>
     <string name="help_search_title">Search</string>
-    <string name="help_search">Swipe up on Home to search. Matching apps appear as you type; the search key or the magnifier searches Google.</string>
+    <string name="help_search">Swipe up on Home to search. Matching apps appear as you type, with suggestions from your earlier searches and from the news in the first row; the arrow in the field completes the grey suggestion, and the search key or the magnifier searches Google.</string>
     <string name="spotlight_hint">Search apps and Google</string>
     <string name="help_news_title">News page</string>
     <string name="help_news">Swipe right from the first Home page for the news. Under Settings → News page, choose Google News or your own RSS feeds and pick the edition, sections or sources; the settings icon on the page does the same.</string>
@@ -196,7 +196,7 @@
     <string name="icon_style_original">Original</string>
     <string name="icon_style_dark">Dark</string>
     <string name="icon_style_tinted">Tinted</string>
-    <string name="icon_style_detail">Dark keeps each app\u2019s picture on a dark background; Tinted draws it in one light color, and apps without a single-color icon use Dark. Icons from an icon pack, and older icons that are not adaptive, stay as they are.</string>
+    <string name="icon_style_detail">Dark keeps each app\u2019s picture on a dark background. Tinted draws every icon in one color from the wallpaper\u2019s palette (Material You): light on dark in dark mode, dark on light otherwise. Apps without a single-color icon get one made from their picture. Icons from an icon pack stay as they are, and with Dark, so do older icons that are not adaptive.</string>
     <string name="icon_style_when_dark">Only in dark mode</string>
     <string name="icon_style_when_dark_detail">Follows the color mode, including sunrise / sunset.</string>
     <string name="all_apps_view">All apps view</string>
@@ -457,6 +457,15 @@
     <string name="settings_search_button_detail">What the magnifier at the lower right opens</string>
     <string name="settings_search_google">Google</string>
     <string name="settings_search_apps">App search</string>
+    <string name="search_history_title">Search history</string>
+    <string name="search_history_detail">When you search Google from Home search, the phrase is suggested again as soon as you type its first letters. Phrases you search often come first, and words you often search together are offered as the next word. Suggestions are kept only on this device. Touch and hold an earlier search to remove it.</string>
+    <string name="search_history_clear">Clear search history</string>
+    <string name="search_history_empty">No searches remembered</string>
+    <string name="search_history_remove">Remove from search history</string>
+    <string name="search_history_recent">Search suggestions</string>
+    <string name="search_complete">Complete the suggestion</string>
+    <string name="search_suggest_news">Suggest names from the news</string>
+    <string name="search_suggest_news_detail">Names that appear in the headlines the news page has already downloaded are offered as you type. Nothing more is sent anywhere.</string>
     <string name="settings_service_title">Home gestures service</string>
     <string name="settings_service_on">On</string>
     <string name="settings_service_off">Off · needed for the gestures marked below</string>
@@ -596,6 +605,8 @@
     <string name="glass_liquid">Liquid</string>
     <string name="glass_liquid_detail">Clear glass with bright edges on the dock, folders, news and All apps. Its edges bend the wallpaper when the wallpaper was set in iDuo.</string>
     <string name="glass_liquid_android_wallpaper">This wallpaper was set in Android, and Android does not let apps read it, so the glass stays clear. Choose the same picture here and its edges will bend it.</string>
+    <string name="glass_accent">Accent from the wallpaper</string>
+    <string name="glass_accent_detail">In dark mode, the dock and folders get darker glass with a hint of the wallpaper\u2019s colors.</string>
     <string name="status_menu_wifi">Wi-Fi</string>
     <string name="status_menu_battery">Battery</string>
     <string name="status_menu_mobile">Mobile network</string>

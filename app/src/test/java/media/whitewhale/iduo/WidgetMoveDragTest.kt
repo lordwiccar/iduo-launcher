@@ -59,4 +59,12 @@ class WidgetMoveDragTest {
         assertEquals(1, moved.pageCount)
         assertEquals(WidgetPlacement(4, 26, 0, 1, 0, 3, 3), moved.placement(4))
     }
+
+    @Test fun `a widget dragged low stays within the visible rows`() {
+        val placement = WidgetPlacement(4, 26, 0, 0, 0, 2, 3)
+        val bounds = Rect(0f, 0f, 200f, 300f)
+        // Grabbed by its top cell, dropped on the last visible row of six.
+        assertEquals(homeCellIndex(0, 3 * GRID_COLUMNS), adjustedWidgetDropIndex(
+            homeCellIndex(0, 5 * GRID_COLUMNS), placement, bounds, Offset(50f, 10f), columns = 5, rows = 6))
+    }
 }

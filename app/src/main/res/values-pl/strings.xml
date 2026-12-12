@@ -109,7 +109,7 @@
     <string name="help_shade">Przesuń w dół na ekranie głównym, aby otworzyć panele systemowe; dotknij dwukrotnie pustego miejsca, aby zablokować ekran. Za pierwszym razem iDuo wyjaśni opcjonalne ustawienie Ułatwień dostępu w Androidzie. Usługa jedynie otwiera panele systemowe i blokuje ekran.</string>
     <string name="help_shade_setup">Skonfiguruj gesty ekranu głównego</string>
     <string name="help_search_title">Wyszukiwanie</string>
-    <string name="help_search">Przesuń palcem w górę na ekranie głównym, aby wyszukiwać. Podczas pisania pojawiają się pasujące aplikacje; klawisz wyszukiwania lub lupa wyszukuje frazę w Google.</string>
+    <string name="help_search">Przesuń palcem w górę na ekranie głównym, aby wyszukiwać. Podczas pisania pojawiają się pasujące aplikacje, a w pierwszym rzędzie sugestie z wcześniejszych wyszukiwań i z wiadomości; strzałka w polu uzupełnia szarą sugestię, a klawisz wyszukiwania lub lupa wyszukuje frazę w Google.</string>
     <string name="spotlight_hint">Szukaj aplikacji i w Google</string>
     <string name="help_news_title">Strona z wiadomościami</string>
     <string name="help_news">Przesuń w prawo z pierwszej strony ekranu głównego, aby zobaczyć wiadomości. W Ustawieniach → Strona z wiadomościami wybierzesz Google News lub własne RSS oraz wydanie, działy lub źródła; to samo robi ikona ustawień na stronie.</string>
@@ -200,7 +200,7 @@
     <string name="icon_style_original">Oryginalny</string>
     <string name="icon_style_dark">Ciemny</string>
     <string name="icon_style_tinted">Barwiony</string>
-    <string name="icon_style_detail">Ciemny zostawia obraz aplikacji na ciemnym tle, Barwiony rysuje go jednym jasnym kolorem; aplikacje bez jednokolorowej ikony używają Ciemnego. Ikony z pakietów ikon i starsze, nieadaptacyjne ikony pozostają bez zmian.</string>
+    <string name="icon_style_detail">Ciemny zostawia obraz aplikacji na ciemnym tle. Barwiony rysuje każdą ikonę jednym kolorem z palety tapety (Material You): jasnym na ciemnym w trybie ciemnym, a w pozostałych przypadkach ciemnym na jasnym. Aplikacje bez jednokolorowej ikony otrzymują ikonę utworzoną z ich obrazu. Ikony z pakietów ikon pozostają bez zmian, a przy stylu Ciemny także starsze, nieadaptacyjne ikony.</string>
     <string name="icon_style_when_dark">Tylko w trybie ciemnym</string>
     <string name="icon_style_when_dark_detail">Zgodnie z trybem kolorów, także wschodem / zachodem słońca.</string>
     <string name="all_apps_view">Widok wszystkich aplikacji</string>
@@ -474,6 +474,15 @@
     <string name="settings_search_button_detail">Co otwiera lupa w prawym dolnym rogu</string>
     <string name="settings_search_google">Google</string>
     <string name="settings_search_apps">Wyszukiwanie aplikacji</string>
+    <string name="search_history_title">Historia wyszukiwania</string>
+    <string name="search_history_detail">Podczas wyszukiwania w Google z wyszukiwania na ekranie głównym fraza jest ponownie sugerowana zaraz po wpisaniu jej pierwszych liter. Najpierw wyświetlane są frazy, których często szukasz. Jako kolejne słowo proponowane są słowa, które często wyszukujesz razem. Sugestie są przechowywane wyłącznie na tym urządzeniu. Aby usunąć wcześniejsze wyszukiwanie, dotknij go i przytrzymaj.</string>
+    <string name="search_history_clear">Wyczyść historię wyszukiwania</string>
+    <string name="search_history_empty">Nie zapamiętano żadnych wyszukiwań</string>
+    <string name="search_history_remove">Usuń z historii wyszukiwania</string>
+    <string name="search_history_recent">Sugestie wyszukiwania</string>
+    <string name="search_complete">Uzupełnij sugestię</string>
+    <string name="search_suggest_news">Proponuj nazwy z wiadomości</string>
+    <string name="search_suggest_news_detail">Podczas wpisywania tekstu wyświetlane są propozycje nazw pojawiających się w nagłówkach, które strona z wiadomościami już pobrała. Żadne dodatkowe dane nie są nigdzie wysyłane.</string>
     <string name="settings_service_title">Usługa gestów ekranu głównego</string>
     <string name="settings_service_on">Włączona</string>
     <string name="settings_service_off">Wyłączona · potrzebna dla gestów oznaczonych poniżej</string>
@@ -615,6 +624,8 @@
     <string name="glass_liquid">Płynne</string>
     <string name="glass_liquid_detail">Przezroczyste szkło z jasnymi krawędziami na doku, folderach, aktualnościach i liście aplikacji. Krawędzie załamują tapetę, jeśli została ustawiona w iDuo.</string>
     <string name="glass_liquid_android_wallpaper">Ta tapeta została ustawiona w Androidzie, a Android nie pozwala aplikacjom jej odczytać, więc szkło pozostaje przezroczyste. Wybierz tutaj ten sam obraz, a krawędzie zaczną go załamywać.</string>
+    <string name="glass_accent">Akcent z tapety</string>
+    <string name="glass_accent_detail">W trybie ciemnym dok i foldery dostają ciemniejsze szkło z delikatnym odcieniem kolorów tapety.</string>
     <string name="status_menu_battery">Bateria</string>
     <string name="status_menu_wifi">Wi-Fi</string>
     <string name="status_menu_mobile">Sieć komórkowa</string>

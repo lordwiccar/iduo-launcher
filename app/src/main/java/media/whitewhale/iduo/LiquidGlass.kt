@@ -47,6 +47,26 @@ enum class GlassStyle { FROSTED, LIQUID }
 internal val LocalGlassStyle = staticCompositionLocalOf { GlassStyle.FROSTED }
 
 /**
+ * The dock's and folders' glass colour while the wallpaper accent is on in dark mode: iDuo's dark
+ * glass, darkened, with a hint of Android's palette from the wallpaper. Null otherwise.
+ */
+internal val LocalGlassAccent = staticCompositionLocalOf<Color?> { null }
+
+/** iDuo's dark [glass] darkened, then mixed with a little of the palette's [accent]. */
+internal fun accentedGlass(glass: Color, accent: Color): Color =
+    androidx.compose.ui.graphics.lerp(androidx.compose.ui.graphics.lerp(glass, Color.Black, GLASS_ACCENT_DARKEN), accent, GLASS_ACCENT_MIX)
+
+/** How much darker accented glass is than iDuo's dark glass. */
+private const val GLASS_ACCENT_DARKEN = .3f
+/** How much of the wallpaper's accent colour accented glass takes. */
+private const val GLASS_ACCENT_MIX = .3f
+/** Accented glass under Liquid is a tint, not a pane: these keep the wallpaper reading through. */
+internal const val LIQUID_ACCENT_DOCK_TINT = .38f
+internal const val LIQUID_ACCENT_FOLDER_TINT = .5f
+/** Frosted accented glass on the dock is a little denser than plain, so its darkness shows. */
+internal const val FROSTED_ACCENT_DOCK_TINT = .42f
+
+/**
  * How blurred Home's own wallpaper is, 0 to 1, as it blurs behind All apps, news or a folder. Glass
  * reads it while drawing, so a wallpaper bent through glass blurs in step without recomposing.
  */
@@ -114,8 +134,12 @@ internal fun Modifier.liquidGlass(shape: Shape, refract: Boolean = false): Modif
 
 /** A folder's own surface: frosted as ever, or liquid glass that bends the wallpaper like the dock's. */
 internal fun Modifier.folderGlass(shape: Shape): Modifier = composed {
-    if (LocalGlassStyle.current == GlassStyle.LIQUID) background(Color.White.copy(alpha = LIQUID_FOLDER_TINT), shape).liquidGlass(shape, refract = true)
-    else background(Glass.copy(alpha = .72f)).border(1.dp, Color.White.copy(alpha = .55f), shape)
+    val accent = LocalGlassAccent.current
+    // The accent lies over the bent wallpaper, which would hide it, and under the glass's sheen.
+    if (LocalGlassStyle.current == GlassStyle.LIQUID)
+        if (accent != null) liquidGlass(shape, refract = true).background(accent.copy(alpha = LIQUID_ACCENT_FOLDER_TINT), shape)
+        else background(Color.White.copy(alpha = LIQUID_FOLDER_TINT), shape).liquidGlass(shape, refract = true)
+    else background((accent ?: Glass).copy(alpha = .72f)).border(1.dp, Color.White.copy(alpha = .55f), shape)
 }
 
 /**

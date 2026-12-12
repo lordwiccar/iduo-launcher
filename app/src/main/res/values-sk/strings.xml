@@ -109,7 +109,7 @@
     <string name="help_shade">Potiahnutím na ploche nadol otvoríte systémové panely, dvojitým klepnutím na voľné miesto zamknete obrazovku. Prvýkrát iDuo vysvetlí voliteľné nastavenie Dostupnosti v Androide. Služba iba otvára systémové panely a zamyká obrazovku.</string>
     <string name="help_shade_setup">Nastaviť gestá plochy</string>
     <string name="help_search_title">Vyhľadávanie</string>
-    <string name="help_search">Potiahnite na ploche nahor a môžete hľadať. Počas písania sa zobrazia zodpovedajúce aplikácie; kláves hľadania alebo lupa vyhľadá výraz na Googli.</string>
+    <string name="help_search">Potiahnite na ploche nahor a môžete hľadať. Počas písania sa zobrazia zodpovedajúce aplikácie a v prvom riadku návrhy z vašich predchádzajúcich vyhľadávaní a zo správ; šípka v poli doplní sivý návrh a kláves hľadania alebo lupa vyhľadá výraz na Googli.</string>
     <string name="spotlight_hint">Hľadať aplikácie a na Googli</string>
     <string name="help_news_title">Stránka so správami</string>
     <string name="help_news">Potiahnite doprava z prvej strany plochy a zobrazia sa správy. V Nastaveniach → Stránka so správami zvolíte Google News alebo vlastné RSS a vyberiete edíciu, rubriky alebo zdroje; to isté vie ikona nastavení na stránke.</string>
@@ -200,7 +200,7 @@
     <string name="icon_style_original">Pôvodný</string>
     <string name="icon_style_dark">Tmavý</string>
     <string name="icon_style_tinted">Tónovaný</string>
-    <string name="icon_style_detail">Tmavý ponechá obrázok aplikácie na tmavom pozadí, Tónovaný ho vykreslí jednou svetlou farbou; aplikácie bez jednofarebnej ikony použijú Tmavý. Ikony z balíka ikon a staršie neadaptívne ikony zostanú bez zmeny.</string>
+    <string name="icon_style_detail">Tmavý ponechá obrázok aplikácie na tmavom pozadí. Tónovaný vykreslí každú ikonu jednou farbou z palety tapety (Material You): v tmavom režime svetlou na tmavom, inak tmavou na svetlom. Aplikácie bez jednofarebnej ikony dostanú ikonu vytvorenú z ich obrázka. Ikony z balíka ikon zostanú bez zmeny a pri štýle Tmavý aj staršie neadaptívne ikony.</string>
     <string name="icon_style_when_dark">Len v tmavom režime</string>
     <string name="icon_style_when_dark_detail">Riadi sa farebným režimom, aj podľa východu a západu slnka.</string>
     <string name="all_apps_view">Zobrazenie všetkých aplikácií</string>
@@ -474,6 +474,15 @@
     <string name="settings_search_button_detail">Čo otvorí lupa vpravo dole</string>
     <string name="settings_search_google">Google</string>
     <string name="settings_search_apps">Hľadanie aplikácií</string>
+    <string name="search_history_title">História vyhľadávania</string>
+    <string name="search_history_detail">Keď vyhľadávate v Google z hľadania na ploche, fráza sa vám opäť navrhne hneď, ako napíšete jej prvé písmená. Frázy, ktoré vyhľadávate často, sa zobrazujú ako prvé. Slová, ktoré často vyhľadávate spolu, sa navrhujú ako ďalšie slovo. Návrhy sa ukladajú iba na tomto zariadení. Ak chcete predchádzajúce vyhľadávanie odstrániť, stlačte ho a podržte.</string>
+    <string name="search_history_clear">Vymazať históriu vyhľadávania</string>
+    <string name="search_history_empty">Žiadne uložené vyhľadávania</string>
+    <string name="search_history_remove">Odstrániť z histórie vyhľadávania</string>
+    <string name="search_history_recent">Návrhy vyhľadávania</string>
+    <string name="search_complete">Doplniť návrh</string>
+    <string name="search_suggest_news">Navrhovať mená zo správ</string>
+    <string name="search_suggest_news_detail">Pri písaní sa zobrazujú návrhy mien, ktoré sa vyskytujú v nadpisoch správ, ktoré si stránka so správami už stiahla. Nikam sa neposiela nič ďalšie.</string>
     <string name="settings_service_title">Služba Gestá plochy</string>
     <string name="settings_service_on">Zapnuté</string>
     <string name="settings_service_off">Vypnuté · potrebná pre gestá označené nižšie</string>
@@ -615,6 +624,8 @@
     <string name="glass_liquid">Tekuté</string>
     <string name="glass_liquid_detail">Číre sklo s jasnými okrajmi na doku, priečinkoch, novinkách a v zozname aplikácií. Okraje ohýbajú tapetu, ak bola nastavená v iDuo.</string>
     <string name="glass_liquid_android_wallpaper">Táto tapeta je nastavená v Androide a ten aplikáciám nedovoľuje ju čítať, takže sklo zostáva číre. Vyberte tu rovnaký obrázok a okraje ho začnú ohýbať.</string>
+    <string name="glass_accent">Akcent z tapety</string>
+    <string name="glass_accent_detail">V tmavom režime dostanú dok a priečinky tmavšie sklo s nádychom farieb tapety.</string>
     <string name="status_menu_battery">Batéria</string>
     <string name="status_menu_wifi">Wi-Fi</string>
     <string name="status_menu_mobile">Mobilná sieť</string>

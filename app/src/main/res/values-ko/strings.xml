@@ -98,7 +98,7 @@
     <string name="help_shade">홈에서 아래로 스와이프하면 시스템 패널이 열리고, 빈 공간을 두 번 탭하면 화면이 잠깁니다. 처음 사용할 때 iDuo가 Android의 선택 사항인 접근성 설정을 설명합니다. 이 서비스는 시스템 패널을 열고 화면을 잠그는 일만 합니다.</string>
     <string name="help_shade_setup">홈 제스처 설정</string>
     <string name="help_search_title">검색</string>
-    <string name="help_search">홈에서 위로 스와이프하면 검색할 수 있습니다. 입력하는 대로 일치하는 앱이 표시되며, 검색 키나 돋보기를 누르면 Google에서 검색합니다.</string>
+    <string name="help_search">홈 화면에서 위로 스와이프하면 검색할 수 있습니다. 입력하는 대로 관련 앱이 표시되며, 첫 번째 행에는 이전 검색 기록과 뉴스에서 가져온 추천 항목이 나타납니다. 입력란의 화살표를 누르면 회색으로 표시된 추천 항목이 완성되며, 검색 키나 돋보기 아이콘을 누르면 Google에서 검색됩니다.</string>
     <string name="spotlight_hint">앱 및 Google 검색</string>
     <string name="help_news_title">뉴스 페이지</string>
     <string name="help_news">홈 첫 페이지에서 오른쪽으로 스와이프하면 뉴스를 볼 수 있습니다. 설정 → 뉴스 페이지에서 Google 뉴스 또는 직접 추가한 RSS 피드를 선택하고 에디션, 섹션, 소스를 고르세요. 페이지의 설정 아이콘으로도 같은 작업을 할 수 있습니다.</string>
@@ -177,7 +177,7 @@
     <string name="icon_style_original">원본</string>
     <string name="icon_style_dark">다크</string>
     <string name="icon_style_tinted">틴트</string>
-    <string name="icon_style_detail">‘다크’는 각 앱의 그림을 어두운 배경에 표시하고, ‘틴트’는 그림을 하나의 밝은 색으로 그리며 단색 아이콘이 없는 앱에는 ‘다크’를 사용합니다. 아이콘 팩의 아이콘과 적응형이 아닌 오래된 아이콘은 그대로 유지됩니다.</string>
+    <string name="icon_style_detail">‘다크’는 각 앱의 그림을 어두운 배경에 표시합니다. ‘틴트’는 모든 아이콘을 배경화면 색상 팔레트(Material You)의 한 가지 색으로 그립니다. 다크 모드에서는 어두운 배경에 밝은 색, 그 외에는 밝은 배경에 어두운 색입니다. 단색 아이콘이 없는 앱은 앱 그림으로 아이콘을 만듭니다. 아이콘 팩의 아이콘은 그대로 유지되며, ‘다크’에서는 적응형이 아닌 오래된 아이콘도 그대로 유지됩니다.</string>
     <string name="icon_style_when_dark">다크 모드에서만</string>
     <string name="icon_style_when_dark_detail">일출 / 일몰을 포함한 색상 모드를 따릅니다.</string>
     <string name="all_apps_view">모든 앱 보기 방식</string>
@@ -415,6 +415,15 @@
     <string name="settings_search_button_detail">오른쪽 아래 돋보기로 열리는 항목</string>
     <string name="settings_search_google">Google</string>
     <string name="settings_search_apps">앱 검색</string>
+    <string name="search_history_title">검색 기록</string>
+    <string name="search_history_detail">홈 검색에서 Google을 검색할 때, 검색어의 첫 글자를 입력하기만 해도 해당 검색어가 다시 제안됩니다. 자주 검색하는 검색어가 먼저 표시됩니다. 함께 자주 검색하는 단어들이 다음 단어 후보로 제시됩니다. 제안된 검색어는 이 기기에서만 저장됩니다. 이전 검색어를 길게 터치하면 삭제할 수 있습니다.</string>
+    <string name="search_history_clear">검색 기록 지우기</string>
+    <string name="search_history_empty">저장된 검색 기록이 없습니다</string>
+    <string name="search_history_remove">검색 기록에서 삭제</string>
+    <string name="search_history_recent">검색 추천</string>
+    <string name="search_complete">추천 완성</string>
+    <string name="search_suggest_news">뉴스에서 이름 제안</string>
+    <string name="search_suggest_news_detail">뉴스 페이지에서 이미 다운로드한 헤드라인에 등장하는 이름들은 사용자가 입력하는 대로 제안됩니다. 그 외에는 어디로도 전송되지 않습니다.</string>
     <string name="settings_service_title">홈 제스처 서비스</string>
     <string name="settings_service_on">켜짐</string>
     <string name="settings_service_off">꺼짐 · 아래 표시된 제스처에 필요합니다</string>
@@ -553,6 +562,8 @@
     <string name="glass_liquid">리퀴드</string>
     <string name="glass_liquid_detail">독, 폴더, 뉴스, ‘모든 앱’에 가장자리가 밝은 투명 유리를 사용합니다. iDuo에서 설정한 배경화면은 가장자리에서 굴절됩니다.</string>
     <string name="glass_liquid_android_wallpaper">이 배경화면은 Android에서 설정되었으며, Android에서는 앱이 배경화면을 읽을 수 없어 유리가 투명하게 유지됩니다. 여기서 같은 이미지를 선택하면 가장자리에서 굴절됩니다.</string>
+    <string name="glass_accent">배경화면 강조 색상</string>
+    <string name="glass_accent_detail">다크 모드에서 독과 폴더의 유리가 더 어두워지고 배경화면 색상이 은은하게 더해집니다.</string>
     <string name="status_menu_battery">배터리</string>
     <string name="status_menu_wifi">Wi-Fi</string>
     <string name="status_menu_mobile">모바일 네트워크</string>

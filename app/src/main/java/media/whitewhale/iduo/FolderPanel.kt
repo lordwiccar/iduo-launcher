@@ -3,6 +3,7 @@ package media.whitewhale.iduo
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.lazy.LazyColumn
@@ -24,10 +25,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.animateIntOffsetAsState
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
@@ -51,7 +54,9 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.delay
 import kotlin.math.ceil
 import kotlin.math.sqrt
 
@@ -64,6 +69,8 @@ internal val FOLDER_BACKDROP_BLUR = 12.dp
 internal val WALLPAPER_BACKDROP_BLUR = 28.dp
 /** An opening folder starts at about its Home icon's size and grows to full size. */
 private const val FOLDER_OPEN_START_SCALE = .25f
+/** How long an app dragged in a folder rests beside its grid before the folder's page turns. */
+private const val FOLDER_PAGE_TURN_HOLD_MS = 650L
 
 private val FolderCellWidth = 84.dp
 private val FolderCellHeight = 104.dp
@@ -126,7 +133,10 @@ internal fun FolderPanel(
     BackHandler { dismiss() }
     DisposableEffect(drag, folder.id) {
         drag.activeSourceScope = folder.id
-        onDispose { if (drag.activeSourceScope == folder.id) drag.activeSourceScope = null }
+        onDispose {
+            if (drag.activeSourceScope == folder.id) drag.activeSourceScope = null
+            drag.folderBounds = Rect.Zero
+        }
     }
     val closeLabel = stringResource(R.string.close_folder)
     // The panel lives in the safe area, but the dim must also cover the wallpaper under the system bars.
@@ -154,9 +164,46 @@ internal fun FolderPanel(
         val gridHeight = FolderCellHeight * shape.rows + FolderRowGap * (shape.rows - 1)
         val pager = rememberPagerState { shape.pages }
         val liquid = LocalGlassStyle.current == GlassStyle.LIQUID
+        // An app dragged within the folder takes the place of the app under the finger; the
+        // others close up around it. Dragged out of the panel, it leaves the folder (LauncherScreen).
+        val draggedId = drag.source?.takeIf { drag.active && it.folderId == folder.id }?.appId
+        var gridBounds by remember { mutableStateOf(Rect.Zero) }
+        val density = LocalDensity.current
+        val currentShape by rememberUpdatedState(shape)
+        val currentApps by rememberUpdatedState(shownApps)
+        LaunchedEffect(draggedId) {
+            if (draggedId == null) return@LaunchedEffect
+            val pitchX = with(density) { (FolderCellWidth + FolderColumnGap).toPx() }
+            val pitchY = with(density) { (FolderCellHeight + FolderRowGap).toPx() }
+            snapshotFlow { drag.pointer.takeIf { drag.moved && gridBounds.contains(it) } }.collect { point ->
+                if (point == null || currentApps.isEmpty()) return@collect
+                val grid = currentShape
+                val column = ((point.x - gridBounds.left) / pitchX).toInt().coerceIn(0, grid.columns - 1)
+                val row = ((point.y - gridBounds.top) / pitchY).toInt().coerceIn(0, grid.rows - 1)
+                val index = pager.currentPage * grid.perPage + row * grid.columns + column
+                drag.folderDropId = currentApps[index.coerceIn(0, currentApps.size - 1)]
+            }
+        }
+        val dropId = drag.folderDropId?.takeIf { draggedId != null }
+        val orderedApps = if (draggedId != null && dropId != null && draggedId in shownApps && dropId in shownApps)
+            shownApps.toMutableList().apply { val to = indexOf(dropId); remove(draggedId); add(to, draggedId) }
+        else shownApps
+        // Resting beside the grid turns the folder's page.
+        val edgeWidth = with(density) { 16.dp.toPx() }
+        val folderEdge = if (draggedId == null || !drag.moved || shape.pages < 2 || !panelBounds.contains(drag.pointer)) 0
+            else if (drag.pointer.x < gridBounds.left + edgeWidth) -1
+            else if (drag.pointer.x > gridBounds.right - edgeWidth) 1 else 0
+        LaunchedEffect(folderEdge) {
+            if (folderEdge != 0) while (true) {
+                delay(FOLDER_PAGE_TURN_HOLD_MS)
+                val next = (pager.currentPage + folderEdge).coerceIn(0, shape.pages - 1)
+                if (next == pager.currentPage) break
+                pager.animateScrollToPage(next)
+            }
+        }
         Surface(Modifier.width(maxOf(gridWidth + FolderPadding * 2, FolderMinWidth).coerceAtMost(maxWidth))
             // Measured before the layer below, so the bounds are the settled, unscaled panel.
-            .onGloballyPositioned { panelBounds = it.boundsInRoot() }
+            .onGloballyPositioned { panelBounds = it.boundsInRoot(); drag.folderBounds = panelBounds }
             .graphicsLayer {
                 val progress = opening.value
                 val scale = FOLDER_OPEN_START_SCALE + (1f - FOLDER_OPEN_START_SCALE) * progress
@@ -174,7 +221,7 @@ internal fun FolderPanel(
             .then(if (liquid) Modifier.liquidGlass(RoundedCornerShape(30.dp)) else Modifier)
             .testTag("folder-panel-content"),
             // Liquid starts out clearer; the transparency setting still moves it from there.
-            color = Glass.copy(alpha = (1f - transparency.coerceIn(0f, MAX_FOLDER_TRANSPARENCY)) * if (liquid) .55f else 1f), contentColor = Ink, shape = RoundedCornerShape(30.dp),
+            color = (LocalGlassAccent.current ?: Glass).copy(alpha = (1f - transparency.coerceIn(0f, MAX_FOLDER_TRANSPARENCY)) * if (liquid) .55f else 1f), contentColor = Ink, shape = RoundedCornerShape(30.dp),
             border = if (liquid) null else androidx.compose.foundation.BorderStroke(1.dp, Color.White.copy(alpha = .6f))) {
             Column(Modifier.padding(FolderPadding), horizontalAlignment = Alignment.CenterHorizontally) {
                 if (editing) Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -202,16 +249,18 @@ internal fun FolderPanel(
                     FolderMenu(folderDestinations, onMoveFolder, onDisband, onChooseApps = { choosingApps = true },
                         onAddApps = { addingApps = true }, large = folder.large, onToggleLarge = onToggleLarge)
                 }
-                HorizontalPager(pager, Modifier.padding(top = 12.dp).size(gridWidth, gridHeight).testTag("folder-pages"),
+                HorizontalPager(pager, Modifier.padding(top = 12.dp).size(gridWidth, gridHeight)
+                    .onGloballyPositioned { gridBounds = it.boundsInRoot() }.testTag("folder-pages"),
                     pageSpacing = FolderPadding, key = { it }) { folderPage ->
-                    Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(FolderRowGap)) {
-                        shownApps.drop(folderPage * shape.perPage).take(shape.perPage).chunked(shape.columns).forEach { row ->
-                            Row(horizontalArrangement = Arrangement.spacedBy(FolderColumnGap)) {
-                                row.forEach { appId -> key(appId) {
-                                    FolderChild(apps.getValue(appId), folder.id, drag, page, onLaunch)
-                                } }
-                            }
-                        }
+                    Box(Modifier.fillMaxSize()) {
+                        orderedApps.drop(folderPage * shape.perPage).take(shape.perPage).forEachIndexed { index, appId -> key(appId) {
+                            val place = with(density) { IntOffset(
+                                ((FolderCellWidth + FolderColumnGap) * (index % shape.columns)).roundToPx(),
+                                ((FolderCellHeight + FolderRowGap) * (index / shape.columns)).roundToPx()) }
+                            val offset by animateIntOffsetAsState(place, label = "folder order $appId")
+                            FolderChild(apps.getValue(appId), folder.id, drag, page, onLaunch,
+                                Modifier.offset { offset }, gap = appId == draggedId)
+                        } }
                     }
                 }
                 if (shape.pages > 1) PageDots(shape.pages, pager.currentPage, Modifier.testTag("folder-page-dots"))
@@ -333,11 +382,19 @@ internal fun PageDots(pages: Int, current: Int, modifier: Modifier = Modifier) {
 
 @Composable
 private fun FolderChild(app: AppEntry, folderId: String, drag: HomeDragState, page: Int,
-    onLaunch: (AppEntry, android.graphics.Rect?) -> Unit) {
-    Column(Modifier.size(FolderCellWidth, FolderCellHeight).testTag("folder-child-${app.id}")
+    onLaunch: (AppEntry, android.graphics.Rect?) -> Unit, modifier: Modifier = Modifier,
+    /** The app being dragged: an empty place shows where it will land. */
+    gap: Boolean = false) {
+    Column(modifier.size(FolderCellWidth, FolderCellHeight).testTag("folder-child-${app.id}")
         .dropRegion(drag, DropTarget.Library(app.id), app.id, page, folderId = folderId, scope = folderId)
         .clip(RoundedCornerShape(18.dp)).clickable(enabled = app.available) { onLaunch(app, null) }
         .padding(horizontal = 4.dp, vertical = 10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        if (gap) {
+            Box(Modifier.size(52.dp).testTag("folder-gap-${app.id}")
+                .background(Ink.copy(alpha = .06f), RoundedCornerShape(13.dp))
+                .border(2.dp, Ink.copy(alpha = .3f), RoundedCornerShape(13.dp)))
+            return@Column
+        }
         Box(Modifier.size(52.dp)) {
             Image(app.icon.asImageBitmap(), null, Modifier.fillMaxSize().clip(RoundedCornerShape(13.dp)))
             NotificationBadge(badgeCount(app), 52.dp, Modifier.align(Alignment.TopEnd).offset(x = 6.dp, y = (-6).dp))

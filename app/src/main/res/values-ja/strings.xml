@@ -98,7 +98,7 @@
     <string name="help_shade">ホームで下にスワイプするとシステムパネルが開き、空いている場所をダブルタップすると画面がロックされます。初回は、iDuo が Android のオプションのユーザー補助設定について説明します。このサービスはシステムパネルを開くことと画面のロックのみを行います。</string>
     <string name="help_shade_setup">ホームジェスチャーを設定</string>
     <string name="help_search_title">検索</string>
-    <string name="help_search">ホームで上にスワイプすると検索できます。入力に合わせてアプリが表示され、検索キーまたは虫眼鏡で Google を検索します。</string>
+    <string name="help_search">ホーム画面で上にスワイプすると検索できます。入力すると該当するアプリが表示され、最初の行には過去の検索履歴やニュースからの候補が表示されます。検索フィールド内の矢印をタップすると灰色の候補が確定され、検索キーまたは虫眼鏡アイコンをタップするとGoogleで検索されます。</string>
     <string name="spotlight_hint">アプリと Google を検索</string>
     <string name="help_news_title">ニュースページ</string>
     <string name="help_news">最初のホームページから右にスワイプするとニュースが表示されます。「設定」→「ニュースページ」で Google ニュースまたは独自の RSS フィードを選択し、エディション、セクション、ソースを選べます。ページ上の設定アイコンからも同じ操作ができます。</string>
@@ -177,7 +177,7 @@
     <string name="icon_style_original">オリジナル</string>
     <string name="icon_style_dark">ダーク</string>
     <string name="icon_style_tinted">ティント</string>
-    <string name="icon_style_detail">「ダーク」は各アプリの絵柄を暗い背景に表示します。「ティント」は絵柄を 1 色の明るい色で描き、単色アイコンのないアプリには「ダーク」を使います。アイコンパックのアイコンと、アダプティブではない古いアイコンはそのままです。</string>
+    <string name="icon_style_detail">「ダーク」は各アプリの絵柄を暗い背景に表示します。「ティント」はすべてのアイコンを壁紙のカラーパレット（Material You）の 1 色で描きます。ダークモードでは暗い背景に明るい色、それ以外では明るい背景に暗い色です。単色アイコンのないアプリには、絵柄からアイコンを作成します。アイコンパックのアイコンはそのままで、「ダーク」ではアダプティブではない古いアイコンもそのままです。</string>
     <string name="icon_style_when_dark">ダークモードのときのみ</string>
     <string name="icon_style_when_dark_detail">日の出 / 日の入りを含むカラーモードに従います。</string>
     <string name="all_apps_view">「すべてのアプリ」の表示</string>
@@ -415,6 +415,15 @@
     <string name="settings_search_button_detail">右下の虫眼鏡で開くもの</string>
     <string name="settings_search_google">Google</string>
     <string name="settings_search_apps">アプリ検索</string>
+    <string name="search_history_title">検索履歴</string>
+    <string name="search_history_detail">ホームの検索からGoogleで検索を行うと、最初の数文字を入力しただけで、その検索語句が再び候補として表示されます。よく検索する語句が優先的に表示されます。よく一緒に検索される単語が、次の候補として提案されます。候補は、この端末内でのみ保存されます。以前の検索履歴を削除するには、その項目を長押ししてください。</string>
+    <string name="search_history_clear">検索履歴を消去</string>
+    <string name="search_history_empty">保存された検索はありません</string>
+    <string name="search_history_remove">検索履歴から削除</string>
+    <string name="search_history_recent">検索候補</string>
+    <string name="search_complete">候補を確定</string>
+    <string name="search_suggest_news">ニュースから名前を提案</string>
+    <string name="search_suggest_news_detail">ニュースページがすでにダウンロード済みの見出しに登場する名前は、入力中に候補として表示されます。それ以上の情報はどこにも送信されません。</string>
     <string name="settings_service_title">ホームジェスチャーサービス</string>
     <string name="settings_service_on">オン</string>
     <string name="settings_service_off">オフ · 以下の印が付いたジェスチャーに必要です</string>
@@ -553,6 +562,8 @@
     <string name="glass_liquid">リキッド</string>
     <string name="glass_liquid_detail">ドック、フォルダ、ニュース、「すべてのアプリ」に、縁が明るい透明なガラスを使います。iDuo で設定した壁紙は、縁で屈折します。</string>
     <string name="glass_liquid_android_wallpaper">この壁紙は Android で設定されています。Android ではアプリが壁紙を読み取れないため、ガラスは透明のままです。ここで同じ画像を選択すると、縁で屈折するようになります。</string>
+    <string name="glass_accent">壁紙のアクセント</string>
+    <string name="glass_accent_detail">ダークモードでは、ドックとフォルダのガラスが暗くなり、壁紙の色がほのかに加わります。</string>
     <string name="status_menu_battery">バッテリー</string>
     <string name="status_menu_wifi">Wi-Fi</string>
     <string name="status_menu_mobile">モバイルネットワーク</string>

@@ -4,7 +4,7 @@ title: iDuo Launcher – Privacy Policy
 
 # iDuo Launcher – Privacy Policy
 
-**Effective date:** 6 October 2026 · **App:** iDuo Launcher (`media.whitewhale.iduo`) for Android
+**Effective date:** 12 December 2026 · **App:** iDuo Launcher (`media.whitewhale.iduo`) for Android
 **Developer:** Danny, whitewhale.media · **Contact:** [studio@whitewhale.media](mailto:studio@whitewhale.media)
 
 [Česká verze níže](#zásady-ochrany-soukromí--česky)
@@ -23,7 +23,8 @@ The following information is used only on your device and is never sent to the d
 - **Wallpaper photo.** When you choose a photo, Android's photo picker gives the app access only to that image. The app sets it as your Android wallpaper on the screens you choose and keeps a private copy on the device, from which iDuo draws Home with the part of the photo you choose for each screen.
 - **Approximate location (optional).** Only if you tap "Use device location" for the sunrise/sunset appearance, the app requests approximate location once to calculate sunrise and sunset times on the device. Coordinates you enter or obtain are stored on the device until you clear them. There is no background location access.
 - **News settings and articles.** Your Google News edition and sections, the RSS addresses you add, and the most recently downloaded headlines are stored on the device.
-- **Searches.** What you type in Home search or in Settings search is matched against your apps and settings on the device and is not stored.
+- **Searches.** What you type in Home search or in Settings search is matched against your apps and settings on the device. Phrases you send from Home search to Google are kept on the device, with how often and when you last searched them (up to 100; the least used drop out first), so they and the words you often search together can be suggested as you type; they are not included in exported backups. Names from the news headlines already downloaded for the news page can be suggested too; this is worked out on the device and sends nothing anywhere. You can remove one by holding it, or all of them under Settings → Gestures & search → Search history.
+- **Wallpaper colors.** For tinted icons, and for the optional accent on the dock and folders, the app uses the color palette Android derives from your wallpaper. Only these colors are read, on the device.
 - **Icon packs.** To offer icon packs, the app looks for installed apps that declare themselves as launcher icon packs, and reads the icons of the pack you choose on the device.
 
 ## Internet use (news page)
@@ -37,7 +38,7 @@ Nothing passes through a server of the developer, and no personal data from the 
 
 ## Other apps and widgets
 
-**Home search** looks for apps on the device. Only when you press the search key or the magnifier does it hand the phrase to the Google app, or to your browser if the Google app is missing, which then shows Google's results under Google's privacy policy.
+**Home search** looks for apps on the device. Only when you press the search key or the magnifier, or tap a suggestion, does it hand the phrase to the Google app, or to your browser if the Google app is missing, which then shows Google's results under Google's privacy policy.
 
 Google search, the apps you open, and **widgets** are provided by their own apps, which control their content, accounts and network use.
 
@@ -71,7 +72,7 @@ The app does not use cloud backup. Android's device-to-device transfer may copy 
 
 ## Data retention and deletion
 
-All data stays until you remove it. You can clear the location, remove RSS sources, delete exported files, or remove everything by clearing the app's storage or uninstalling the app.
+All data stays until you remove it. You can clear the location, clear the search history, remove RSS sources, delete exported files, or remove everything by clearing the app's storage or uninstalling the app.
 
 ## Children
 
@@ -89,7 +90,7 @@ Changes to this policy will be published on this page with a new effective date.
 
 # Zásady ochrany soukromí – česky
 
-**Účinnost od:** 6. října 2026 · **Aplikace:** iDuo Launcher (`media.whitewhale.iduo`) pro Android
+**Účinnost od:** 12. prosince 2026 · **Aplikace:** iDuo Launcher (`media.whitewhale.iduo`) pro Android
 **Vývojář:** Danny, whitewhale.media · **Kontakt:** [studio@whitewhale.media](mailto:studio@whitewhale.media)
 
 ## Shrnutí
@@ -106,7 +107,8 @@ Následující informace se používají jen ve vašem zařízení a nikdy se ne
 - **Fotka tapety.** Při výběru fotky dá systémový výběr fotek aplikaci přístup jen k této fotce. Aplikace ji nastaví jako tapetu Androidu na zvolené obrazovky a ponechá si její kopii v zařízení, ze které iDuo kreslí plochu s výřezem zvoleným pro každou obrazovku.
 - **Přibližná poloha (volitelná).** Jen pokud klepnete na „Použít polohu zařízení“ u vzhledu podle východu a západu slunce, aplikace jednorázově požádá o přibližnou polohu a časy vypočítá v zařízení. Souřadnice zůstanou v zařízení, dokud je nesmažete. Poloha na pozadí se nepoužívá.
 - **Nastavení zpráv a články.** Zvolená edice a rubriky Google News, přidané adresy RSS a naposledy stažené titulky jsou uložené v zařízení.
-- **Hledání.** Co napíšete do hledání na ploše nebo v Nastavení, se porovnává s aplikacemi a nastaveními v zařízení a neukládá se.
+- **Hledání.** Co napíšete do hledání na ploše nebo v Nastavení, se porovnává s aplikacemi a nastaveními v zařízení. Výrazy, které z hledání na ploše odešlete Googlu, se ukládají v zařízení i s tím, jak často a kdy naposledy jste je hledali (nejvýše 100; nejméně používané vypadávají první), aby se vám při psaní nabídly ony i slova, která často hledáte spolu; do exportovaných záloh se nedostanou. Nabízet se mohou i jména z titulků, které už stáhla stránka se zprávami; počítá se to v zařízení a nikam se nic neodesílá. Jednotlivý výraz odstraníte podržením, všechny v Nastavení → Gesta a vyhledávání → Historie vyhledávání.
+- **Barvy tapety.** Pro tónované ikony a volitelný akcent docku a složek aplikace používá barevnou paletu, kterou Android odvodí z vaší tapety. Čtou se jen tyto barvy, v zařízení.
 - **Balíčky ikon.** Aby mohla nabídnout balíčky ikon, aplikace vyhledá nainstalované aplikace, které se hlásí jako balíčky ikon pro spouštěče, a ikony zvoleného balíčku čte v zařízení.
 
 ## Použití internetu (stránka se zprávami)
@@ -120,7 +122,7 @@ Nic neprochází serverem vývojáře a z aplikace se neodesílají žádné oso
 
 ## Ostatní aplikace a widgety
 
-**Hledání na ploše** hledá aplikace v zařízení. Teprve když stisknete klávesu hledání nebo lupu, předá výraz aplikaci Google, případně prohlížeči, pokud aplikace Google chybí; výsledky Googlu se pak řídí zásadami ochrany soukromí Googlu.
+**Hledání na ploše** hledá aplikace v zařízení. Teprve když stisknete klávesu hledání nebo lupu, nebo klepnete na návrh, předá výraz aplikaci Google, případně prohlížeči, pokud aplikace Google chybí; výsledky Googlu se pak řídí zásadami ochrany soukromí Googlu.
 
 Vyhledávání Google, spouštěné aplikace a **widgety** poskytují jejich vlastní aplikace, které řídí svůj obsah, účty a síťový provoz.
 
@@ -154,7 +156,7 @@ Aplikace nepoužívá cloudové zálohování. Přenos dat mezi zařízeními v 
 
 ## Uchovávání a mazání dat
 
-Data zůstávají, dokud je neodstraníte. Můžete smazat polohu, odebrat zdroje RSS, smazat exportované soubory nebo vše odstranit vymazáním úložiště aplikace či jejím odinstalováním.
+Data zůstávají, dokud je neodstraníte. Můžete smazat polohu, vymazat historii vyhledávání, odebrat zdroje RSS, smazat exportované soubory nebo vše odstranit vymazáním úložiště aplikace či jejím odinstalováním.
 
 ## Děti
 

@@ -390,7 +390,7 @@ private fun settingsEntries(): List<SettingsEntry> {
     fun entries(page: SettingsPage, vararg titles: Int) = titles.map { page to it }
     val all = entries(SettingsPage.APPEARANCE, R.string.wallpaper, R.string.use_iduo_dunes, R.string.choose_photo,
             R.string.android_wallpaper, R.string.settings_color_mode, R.string.appearance_dark, R.string.appearance_sun,
-            R.string.glass_style, R.string.folder_transparency, R.string.folder_shape, R.string.icon_shape, R.string.icon_style, R.string.settings_icon_pack) +
+            R.string.glass_style, R.string.glass_accent, R.string.folder_transparency, R.string.folder_shape, R.string.icon_shape, R.string.icon_style, R.string.settings_icon_pack) +
         entries(SettingsPage.HOME, R.string.grid_layout, R.string.icon_size, R.string.row_spacing, R.string.show_app_names,
             R.string.notification_badges, R.string.settings_fold_animation,
             R.string.choose_home_apps, R.string.widgets, R.string.show_status, R.string.all_apps_view, R.string.reset_layout,
@@ -398,7 +398,7 @@ private fun settingsEntries(): List<SettingsEntry> {
             R.string.display_layout_separate, R.string.cover_columns) +
         entries(SettingsPage.DOCK, R.string.dock_background, R.string.settings_dock_mode, R.string.dock_mode_slide, R.string.settings_dock_count, R.string.dock_width, R.string.dock_align, R.string.dock_height) +
         entries(SettingsPage.GESTURES, R.string.gesture_down, R.string.gesture_double, R.string.gesture_up,
-            R.string.gesture_side, R.string.settings_search_button, R.string.settings_service_title) +
+            R.string.gesture_side, R.string.settings_search_button, R.string.search_history_title, R.string.settings_service_title) +
         entries(SettingsPage.NEWS, R.string.left_page, R.string.news_edition, R.string.news_topics, R.string.rss_sources) +
         entries(SettingsPage.SYSTEM, R.string.customize_language, R.string.backup_title, R.string.help_home_title) +
         entries(SettingsPage.SUPPORT, R.string.customize_help, R.string.customize_about, R.string.customize_changelog,
@@ -639,6 +639,8 @@ private fun AppearancePage(model: LauncherModel, state: LauncherState, appearanc
                 }
             }
         }
+        SwitchRow(stringResource(R.string.glass_accent), stringResource(R.string.glass_accent_detail), state.glassAccent,
+            model::setGlassAccent, tag = "glass-accent")
     }
     SettingsGroup {
         GroupBody {
@@ -1022,6 +1024,25 @@ private fun GesturesPage(state: LauncherState, model: LauncherModel, serviceOn: 
             Choice(listOf(stringResource(R.string.settings_search_google) to "google-search-switch",
                 stringResource(R.string.settings_search_apps) to "search-apps-choice"),
                 if (state.googleSearch) 0 else 1, { model.setGoogleSearch(it == 0) })
+        }
+    }
+    val context = LocalContext.current
+    LaunchedEffect(Unit) { SearchHistory.load(context) }
+    SectionCaption(stringResource(R.string.search_history_title))
+    SettingsGroup {
+        GroupBody {
+            Detail(stringResource(R.string.search_history_detail))
+        }
+        GroupDivider()
+        SwitchRow(stringResource(R.string.search_suggest_news), stringResource(R.string.search_suggest_news_detail),
+            SearchHistory.newsSuggestions, { SearchHistory.setNewsSuggestions(context, it) }, "search-news-switch",
+            icon = Icons.Rounded.Newspaper)
+        GroupDivider()
+        GroupBody {
+            OutlinedButton(onClick = { SearchHistory.clear(context) }, Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("search-history-clear"),
+                enabled = SearchHistory.entries.isNotEmpty()) {
+                Text(stringResource(if (SearchHistory.entries.isEmpty()) R.string.search_history_empty else R.string.search_history_clear))
+            }
         }
     }
 }

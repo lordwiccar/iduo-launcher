@@ -125,7 +125,10 @@ class MainActivity : ComponentActivity() {
                     .then(if (state.foldAnimation) androidx.compose.ui.Modifier.foldFrost(foldFrost, onCover) else androidx.compose.ui.Modifier)) {
                 androidx.compose.runtime.CompositionLocalProvider(LocalBadgeCounts provides
                     if (state.notificationBadges && NotificationBadges.accessGranted) NotificationBadges.counts else emptyMap(),
-                    LocalFolderShape provides state.folderShape, LocalGlassStyle provides state.glassStyle) {
+                    LocalFolderShape provides state.folderShape, LocalGlassStyle provides state.glassStyle,
+                    // Android's palette changes with the wallpaper; the window is then created anew and reads it again.
+                    LocalGlassAccent provides if (state.glassAccent && appearance.state.dark) accentedGlass(DarkDuoPalette.glass,
+                        androidx.compose.ui.graphics.Color(resources.getColor(android.R.color.system_accent1_600, null))) else null) {
                 LauncherScreen(state, model, widgets, homeRequests.intValue,
                     onLaunch = { launchApp(it) }, onMakeDefault = ::makeDefault, onAppInfo = ::appInfo,
                     isDefaultHome = defaultHome.value, deviceStatus = deviceStatus, onStatusMode = ::setStatusMode, onWallpaperSettings = ::openWallpaperSettings,

@@ -7,6 +7,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.AwaitPointerEventScope
 import androidx.compose.ui.input.pointer.PointerInputChange
@@ -45,6 +46,12 @@ internal class HomeDragState {
     /** Home cell whose app the dragged app is hovering over, and whether the hover has lasted long enough to merge. */
     var mergeIndex by mutableStateOf<Int?>(null)
     var mergeArmed by mutableStateOf(false)
+    /** The open folder's panel in root coordinates; an app dragged out of it leaves the folder. */
+    var folderBounds by mutableStateOf(Rect.Zero)
+    /** The app in the open folder whose place the dragged folder app takes. */
+    var folderDropId by mutableStateOf<String?>(null)
+    /** A picture of the dragged widget, taken as it is picked up. */
+    var widgetSnapshot by mutableStateOf<ImageBitmap?>(null)
     val active get() = source != null
     fun hit(point: Offset, pages: Set<Int>) = regions.values
         .filter { (it.page == null || it.page in pages) && it.bounds.contains(point) &&
@@ -79,7 +86,7 @@ internal class HomeDragState {
                 folderMergeZone(region.bounds).contains(point)
         }
     }
-    fun clear() { source = null; moved = false; mergeIndex = null; mergeArmed = false }
+    fun clear() { source = null; moved = false; mergeIndex = null; mergeArmed = false; folderDropId = null; widgetSnapshot = null }
 
     fun register(owner: Any, region: DragRegion) {
         regionOwners[region.target] = owner
@@ -146,6 +153,8 @@ internal fun adjustedWidgetDropIndex(
     sourceBounds: Rect,
     grabPoint: Offset,
     columns: Int = DEFAULT_HOME_COLUMNS,
+    /** Home's visible rows; the widget is kept within them. */
+    rows: Int = GRID_ROWS,
 ): Int {
     val columnOffset = (((grabPoint.x - sourceBounds.left) / sourceBounds.width.coerceAtLeast(1f)) * placement.spanX)
         .toInt().coerceIn(0, placement.spanX - 1)
@@ -155,7 +164,7 @@ internal fun adjustedWidgetDropIndex(
     val rawLocal = homeCellLocal(rawIndex)
     val column = (rawLocal % GRID_COLUMNS - columnOffset).coerceIn(0, maxOf(0, columns - placement.spanX))
     val row = (rawLocal / GRID_COLUMNS - rowOffset)
-        .coerceIn(0, GRID_ROWS - placement.spanY.coerceAtMost(GRID_ROWS))
+        .coerceIn(0, maxOf(0, rows.coerceAtMost(GRID_ROWS) - placement.spanY))
     return homeCellIndex(page, row * GRID_COLUMNS + column)
 }
 
