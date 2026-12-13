@@ -33,7 +33,7 @@ Long press an empty Home cell or any bare wallpaper on Home, such as the space b
   - **Left page**: Google News or your own RSS feeds, with their edition, sections or sources, or an extra Home page that takes apps, folders and widgets like any other. What you put there stays saved while the left page shows news.
 - **System & support**
   - **Language, backup & Home app**.
-  - **Help & information**: the guide, **About** (the version, the developer, the original Duo Launcher project and the licences), **Changelog** and **Send feedback**, which opens a short Google form in your browser.
+  - **Help & information**: the guide, **About** (the version, the developer, the original Duo Launcher project and the licences), **Changelog** and **Send feedback**, which opens a short Google form in your browser. After an update, Home shows once at the top which version is now installed; tap the notice to open the changelog, or close it with ×.
 
 After a layout edit, **Undo last layout change** appears in customization. It covers the latest supported layout change, so use it before making another edit.
 

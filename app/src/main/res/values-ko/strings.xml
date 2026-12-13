@@ -520,12 +520,9 @@
     <string name="cover_status_dock">독 위</string>
     <string name="cover_status_top_detail">배터리, Wi-Fi, 신호는 왼쪽 모서리에, 날짜와 시간은 오른쪽 모서리에 표시됩니다.</string>
     <string name="cover_status_dock_detail">시간, 날짜, 상태 링이 독 위에 표시되고 배터리 잔량은 링에 표시됩니다. 독은 자신의 열을 유지합니다.</string>
-    <string name="update_notice_channel">앱 업데이트</string>
-    <string name="update_notice_channel_detail">Google Play에서 iDuo 새 버전을 설치하면 표시되는 알림</string>
-    <string name="update_notice_title">iDuo가 %1$s(으)로 업데이트되었습니다</string>
-    <string name="update_notice_text">새로운 기능을 보려면 탭하세요.</string>
-    <string name="update_notice_setting">새 버전 알림</string>
-    <string name="update_notice_setting_detail">Google Play에서 업데이트할 때마다 변경 내역 링크가 포함된 알림을 표시합니다</string>
+    <string name="update_card_title">iDuo가 %1$s(으)로 업데이트되었습니다</string>
+    <string name="update_card_text">새로운 기능을 보려면 탭하세요.</string>
+    <string name="update_card_close">공지사항 닫기</string>
     <string name="help_app_menu_title">앱 메뉴</string>
     <string name="help_app_menu">앱을 길게 누른 뒤 움직이지 않고 손을 떼면 바로가기와 함께 제거, 삭제, 아이콘(아이콘 팩의 그림 선택), 앱 정보가 표시됩니다. 길게 누른 채 드래그하면 앱을 이동할 수 있습니다.</string>
     <string name="help_dock_title">독</string>

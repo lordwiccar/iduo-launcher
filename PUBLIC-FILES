@@ -18,6 +18,8 @@ gradle/wrapper/gradle-wrapper.properties
 app/build.gradle.kts
 app/proguard-rules.pro
 app/src/
+baselineprofile/build.gradle.kts
+baselineprofile/src/
 scripts/gradle.sh
 scripts/export-public-source.sh
 scripts/check-public-source.sh
@@ -44,6 +46,7 @@ docs/releases/1.1.7.md
 docs/releases/1.1.8.md
 docs/releases/1.1.9.md
 docs/releases/1.2.0.md
+docs/releases/1.2.1.md
 docs/privacy-policy.md
 docs/index.md
 docs/_config.yml

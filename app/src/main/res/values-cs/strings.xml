@@ -579,12 +579,9 @@
     <string name="cover_status_dock">Nad dockem</string>
     <string name="cover_status_top_detail">Baterie, Wi-Fi a signál v levém rohu, datum a čas v pravém.</string>
     <string name="cover_status_dock_detail">Čas, datum a kruh stavu nad dockem, procenta baterie v kruhu. Dock si ponechá svůj sloupec.</string>
-    <string name="update_notice_channel">Aktualizace aplikace</string>
-    <string name="update_notice_channel_detail">Oznámení, když Obchod Play nainstaluje novou verzi iDuo</string>
-    <string name="update_notice_title">iDuo aktualizováno na verzi %1$s</string>
-    <string name="update_notice_text">Klepnutím zobrazíte, co je nového.</string>
-    <string name="update_notice_setting">Oznamovat nové verze</string>
-    <string name="update_notice_setting_detail">Po každé aktualizaci z Obchodu Play upozorní oznámením s odkazem na changelog</string>
+    <string name="update_card_title">iDuo aktualizováno na verzi %1$s</string>
+    <string name="update_card_text">Klepnutím zobrazíte, co je nového.</string>
+    <string name="update_card_close">Zavřít oznámení</string>
     <string name="help_app_menu_title">Nabídka aplikace</string>
     <string name="help_app_menu">Podržte aplikaci a pusťte ji bez posunutí: ukážou se její zkratky a volby Odebrat, Odinstalovat, Ikona pro obrázek z balíčku ikon a Informace. Podržením a tažením ji naopak přesunete.</string>
     <string name="help_dock_title">Dock</string>

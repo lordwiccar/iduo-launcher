@@ -7,6 +7,7 @@ dependencyResolutionManagement {
 }
 rootProject.name = "DuoLauncher"
 include(":app")
+include(":baselineprofile")
 
 // Optional isolated experiment; excluded from ordinary launcher builds.
 if (providers.gradleProperty("duoProbe").isPresent) include(":discover-probe")

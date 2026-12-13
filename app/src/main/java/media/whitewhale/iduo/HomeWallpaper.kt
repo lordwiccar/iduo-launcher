@@ -45,8 +45,10 @@ data class WallpaperCrop(val zoom: Float = 1f, val centerX: Float = .5f, val cen
         val drawn = Size(image.width * scale, image.height * scale)
         val halfX = screen.width / 2f / drawn.width
         val halfY = screen.height / 2f / drawn.height
-        val x = centerX.coerceIn(halfX, 1f - halfX)
-        val y = centerY.coerceIn(halfY, 1f - halfY)
+        // An image that only just covers the screen leaves its centre nowhere else to go. Rounding
+        // can make it a hair smaller than the screen, and then the range would be empty.
+        val x = if (halfX >= .5f) .5f else centerX.coerceIn(halfX, 1f - halfX)
+        val y = if (halfY >= .5f) .5f else centerY.coerceIn(halfY, 1f - halfY)
         return Offset(screen.width / 2f - x * drawn.width, screen.height / 2f - y * drawn.height) to drawn
     }
 

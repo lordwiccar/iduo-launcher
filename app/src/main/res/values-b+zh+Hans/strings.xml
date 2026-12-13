@@ -520,12 +520,9 @@
     <string name="cover_status_dock">程序坞上方</string>
     <string name="cover_status_top_detail">电池、Wi-Fi 和信号在左上角，日期和时间在右上角。</string>
     <string name="cover_status_dock_detail">时间、日期和状态环显示在程序坞上方，电量显示在环中。程序坞保留其所在列。</string>
-    <string name="update_notice_channel">应用更新</string>
-    <string name="update_notice_channel_detail">Google Play 安装 iDuo 新版本后发出通知</string>
-    <string name="update_notice_title">iDuo 已更新至 %1$s</string>
-    <string name="update_notice_text">点按即可查看新功能。</string>
-    <string name="update_notice_setting">新版本通知</string>
-    <string name="update_notice_setting_detail">每次通过 Google Play 更新后发送通知，并附带更新日志链接</string>
+    <string name="update_card_title">iDuo 已更新至 %1$s</string>
+    <string name="update_card_text">点按即可查看新功能。</string>
+    <string name="update_card_close">关闭通知</string>
     <string name="help_app_menu_title">应用菜单</string>
     <string name="help_app_menu">按住应用后不移动并松开：会显示其快捷方式以及“移除”“卸载”“图标”（选择图标包中的图片）和“应用信息”。按住并拖动则可移动应用。</string>
     <string name="help_dock_title">程序坞</string>

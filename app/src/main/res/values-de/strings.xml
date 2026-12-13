@@ -561,12 +561,9 @@
     <string name="cover_status_dock">Über dem Dock</string>
     <string name="cover_status_top_detail">Akku, WLAN und Signal in der linken Ecke, Datum und Uhrzeit in der rechten.</string>
     <string name="cover_status_dock_detail">Uhrzeit, Datum und Statusring über dem Dock, der Akkustand im Ring. Das Dock behält seine Spalte.</string>
-    <string name="update_notice_channel">App-Updates</string>
-    <string name="update_notice_channel_detail">Eine Mitteilung, wenn Google Play eine neue iDuo-Version installiert hat</string>
-    <string name="update_notice_title">iDuo auf %1$s aktualisiert</string>
-    <string name="update_notice_text">Tippe, um die Neuerungen zu sehen.</string>
-    <string name="update_notice_setting">Neue Versionen ankündigen</string>
-    <string name="update_notice_setting_detail">Eine Mitteilung nach jedem Update aus Google Play, mit Link zum Changelog</string>
+    <string name="update_card_title">iDuo auf %1$s aktualisiert</string>
+    <string name="update_card_text">Tippe, um die Neuerungen zu sehen.</string>
+    <string name="update_card_close">Mitteilung schließen</string>
     <string name="help_app_menu_title">App-Menü</string>
     <string name="help_app_menu">Halte eine App und lass sie los, ohne sie zu bewegen: Ihre Verknüpfungen erscheinen mit Entfernen, Deinstallieren, Symbol aus einem Symbolpaket und App-Info. Halten und ziehen verschiebt sie.</string>
     <string name="help_dock_title">Dock</string>

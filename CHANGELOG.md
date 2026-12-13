@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.2.1
+
+Google Play release (version code 14).
+
+### New features
+- After an update, Home shows once at the top which version is now installed; tapping the notice opens this changelog, the cross closes it. It replaces the update notification, which needed the notification permission and rarely appeared. iDuo no longer asks for that permission.
+
+### Look and feel
+- Smoother from the first swipe after an install or update: the app now ships a Baseline Profile, so Android compiles the code Home uses ahead of time. On a Galaxy Z Fold 7 at 120 Hz, page swipes dropped about half as many frames.
+- Home's own scrolling while an icon is held at its top or bottom edge follows the display's refresh rate, so it is as smooth at 120 Hz as at 60 Hz.
+
+### Fixes
+- Home no longer crashes when a photo set as the wallpaper in iDuo covers the screen exactly in width or height.
+
 ## 1.2.0
 
 Google Play release (version code 13).

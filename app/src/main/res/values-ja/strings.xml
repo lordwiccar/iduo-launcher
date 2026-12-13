@@ -520,12 +520,9 @@
     <string name="cover_status_dock">ドックの上</string>
     <string name="cover_status_top_detail">バッテリー、Wi-Fi、信号は左上に、日付と時刻は右上に表示されます。</string>
     <string name="cover_status_dock_detail">時刻、日付、ステータスリングをドックの上に表示し、バッテリー残量をリング内に表示します。ドックの列はそのままです。</string>
-    <string name="update_notice_channel">アプリのアップデート</string>
-    <string name="update_notice_channel_detail">Google Play で iDuo の新しいバージョンがインストールされたときの通知</string>
-    <string name="update_notice_title">iDuo が %1$s にアップデートされました</string>
-    <string name="update_notice_text">タップして新機能をご確認ください。</string>
-    <string name="update_notice_setting">新しいバージョンを通知</string>
-    <string name="update_notice_setting_detail">Google Play からのアップデートごとに、変更履歴へのリンク付きで通知します</string>
+    <string name="update_card_title">iDuo が %1$s にアップデートされました</string>
+    <string name="update_card_text">タップして新機能をご確認ください。</string>
+    <string name="update_card_close">お知らせを閉じる</string>
     <string name="help_app_menu_title">アプリメニュー</string>
     <string name="help_app_menu">アプリを長押しして動かさずに離すと、ショートカットと「削除」「アンインストール」「アイコン」（アイコンパックの画像を選択）「アプリ情報」が表示されます。長押ししてドラッグすると移動できます。</string>
     <string name="help_dock_title">ドック</string>

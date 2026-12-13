@@ -579,12 +579,9 @@
     <string name="cover_status_dock">Nad dokiem</string>
     <string name="cover_status_top_detail">Bateria, Wi-Fi i sygnał w lewym rogu, data i godzina w prawym.</string>
     <string name="cover_status_dock_detail">Godzina, data i pierścień stanu nad dokiem, poziom baterii w pierścieniu. Dok zachowuje swoją kolumnę.</string>
-    <string name="update_notice_channel">Aktualizacje aplikacji</string>
-    <string name="update_notice_channel_detail">Powiadomienie, gdy Sklep Play zainstaluje nową wersję iDuo</string>
-    <string name="update_notice_title">iDuo zaktualizowano do wersji %1$s</string>
-    <string name="update_notice_text">Dotknij, aby zobaczyć nowości.</string>
-    <string name="update_notice_setting">Ogłaszaj nowe wersje</string>
-    <string name="update_notice_setting_detail">Powiadomienie po każdej aktualizacji ze Sklepu Play z odnośnikiem do listy zmian</string>
+    <string name="update_card_title">iDuo zaktualizowano do wersji %1$s</string>
+    <string name="update_card_text">Dotknij, aby zobaczyć nowości.</string>
+    <string name="update_card_close">Zamknij ogłoszenie</string>
     <string name="help_app_menu_title">Menu aplikacji</string>
     <string name="help_app_menu">Przytrzymaj aplikację i puść ją bez przesuwania: pojawią się jej skróty oraz Usuń, Odinstaluj, Ikona z pakietu ikon i Informacje. Przytrzymaj i przeciągnij, aby ją przenieść.</string>
     <string name="help_dock_title">Dok</string>

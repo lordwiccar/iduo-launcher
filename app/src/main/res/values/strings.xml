@@ -562,12 +562,9 @@
     <string name="cover_status_dock">Above the dock</string>
     <string name="cover_status_top_detail">Battery, Wi-Fi and signal in the left corner, the date and time in the right one.</string>
     <string name="cover_status_dock_detail">Time, date and the status ring above the dock, with the battery level in the ring. The dock keeps its column.</string>
-    <string name="update_notice_channel">App updates</string>
-    <string name="update_notice_channel_detail">A notice when Google Play has installed a new version of iDuo</string>
-    <string name="update_notice_title">iDuo updated to %1$s</string>
-    <string name="update_notice_text">Tap to see what\'s new.</string>
-    <string name="update_notice_setting">Announce new versions</string>
-    <string name="update_notice_setting_detail">A notification after each update from Google Play, with a link to the changelog</string>
+    <string name="update_card_title">iDuo updated to %1$s</string>
+    <string name="update_card_text">Tap to see what\'s new.</string>
+    <string name="update_card_close">Close notice</string>
     <string name="help_app_menu_title">App menu</string>
     <string name="help_app_menu">Hold an app and let go without moving it: its shortcuts appear with Remove, Uninstall, Icon for a picture from an icon pack, and App info. Hold and drag to move it instead.</string>
     <string name="help_dock_title">Dock</string>

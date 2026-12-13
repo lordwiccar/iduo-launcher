@@ -6,7 +6,7 @@
 
 A native Android launcher built around a right-side dock and a home screen that makes room when you unfold your phone.
 
-**Version 1.2.0 · Android 12 or later.** Built and tested on the Galaxy Z Fold 7 (cover and inner displays) and a matching emulator. The left page shows Google News headlines, your own RSS feeds or an extra Home page.
+**Version 1.2.1 · Android 12 or later.** Built and tested on the Galaxy Z Fold 7 (cover and inner displays) and a matching emulator. The left page shows Google News headlines, your own RSS feeds or an extra Home page.
 
 <p>
   <img src="docs/images/iduo-cover.png" width="49%" alt="Home on the cover screen with large folders and the right-side dock, beside Wallpaper and appearance settings">
@@ -16,7 +16,7 @@ A native Android launcher built around a right-side dock and a home screen that 
   <img src="docs/images/iduo-settings.png" width="49%" alt="Home and dock settings, with a live preview for the cover or inner screen">
 </p>
 
-**Start here:** [User guide](docs/user-guide.md) · [Troubleshooting](docs/troubleshooting.md) · [Release notes](docs/releases/1.2.0.md) · [Privacy policy](docs/privacy-policy.md)
+**Start here:** [User guide](docs/user-guide.md) · [Troubleshooting](docs/troubleshooting.md) · [Release notes](docs/releases/1.2.1.md) · [Privacy policy](docs/privacy-policy.md)
 
 ## Features
 
